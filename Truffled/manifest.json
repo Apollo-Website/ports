@@ -12997,8 +12997,8 @@
     },
     {
       "path": "games/slowroads/static/js/main.ca6b3355.chunk.js",
-      "bytes": 688825,
-      "sha": "c09195fd39d43bae722f2853c15c96530087edc7"
+      "bytes": 688690,
+      "sha": "a1601046183676b4fed343ba6867adbdb72d610e"
     },
     {
       "path": "games/slowroads/static/media/ambiance_summer_low.0e101ef7.mp3",
@@ -14939,6 +14939,66 @@
       "path": "games/skibidi-shooter/patch/poki-sdk.js",
       "bytes": 555,
       "sha": "f9ddb194d50c34161c3b94f2303a5ddd34ab5192"
+    },
+    {
+      "path": "games/skibidi-shooter/fonts/font.ttf",
+      "bytes": 214892,
+      "sha": "ddfd4f5bd8ba1f5bfe508046c2141a01b67edab9"
+    },
+    {
+      "path": "games/skibidi-shooter/media/3.webm",
+      "bytes": 155279,
+      "sha": "6775a92e1f5dfa6b6da1bb986af425f77e505a6a"
+    },
+    {
+      "path": "games/skibidi-shooter/media/bg2.webm",
+      "bytes": 204355,
+      "sha": "79658480e23580d743de1bae23b9bca5f62dab1a"
+    },
+    {
+      "path": "games/skibidi-shooter/media/en_damage.webm",
+      "bytes": 7310,
+      "sha": "bf2451826062c2317487e7241d236c2da8079046"
+    },
+    {
+      "path": "games/skibidi-shooter/media/en_dead.webm",
+      "bytes": 12262,
+      "sha": "f31a0a28d5c2ca31866c7bf1b3e3c0f8fe7e34f6"
+    },
+    {
+      "path": "games/skibidi-shooter/media/lose.webm",
+      "bytes": 13352,
+      "sha": "bf8237aa84a42aaeec5a886855a446eef7460d10"
+    },
+    {
+      "path": "games/skibidi-shooter/media/p_shoot.webm",
+      "bytes": 4702,
+      "sha": "6c67a9ce77b9e132fd96b504f8fd2743759ca9e6"
+    },
+    {
+      "path": "games/skibidi-shooter/media/sniper_1.webm",
+      "bytes": 13044,
+      "sha": "56c4db4b4d5ca874953f727c4fddd161527e5cf5"
+    },
+    {
+      "path": "games/skibidi-shooter/media/sniper_shoot2.webm",
+      "bytes": 11633,
+      "sha": "89dd954c3bb6f974d668b3b9e14409b14f8e5f29"
+    },
+    {
+      "path": "games/skibidi-shooter/media/ups.webm",
+      "bytes": 12246,
+      "sha": "415fd36ec7aab813ceadf97ce3c40995444de37a"
+    },
+    {
+      "path": "games/skibidi-shooter/media/win.webm",
+      "bytes": 11289,
+      "sha": "2d5c009ea57a5dc36fced7bcd4dbfc9cc5862230"
+    },
+    {
+      "path": "games/skibidi-shooter/pathfind.js",
+      "bytes": 9981,
+      "sha": "a2b3295d82747af9b3ecd2b94b426f2efbb6462a"
     }
   ],
   "pending": []
