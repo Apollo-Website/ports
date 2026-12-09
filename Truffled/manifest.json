@@ -11607,8 +11607,8 @@
     },
     {
       "path": "games/prodigy/2-6-0/js/game.min.js",
-      "bytes": 3493035,
-      "sha": "f0bd85bd011b334b5957ec7b83dee62d720bd56d"
+      "bytes": 3492780,
+      "sha": "ae4d1337bf8a014ce157ce3d253674d161b510fe"
     },
     {
       "path": "games/prodigy/2-6-0/js/lodash.min.js",
@@ -11632,8 +11632,8 @@
     },
     {
       "path": "games/prodigy/2-6-0/js/unmodded-game.min.js",
-      "bytes": 3492914,
-      "sha": "e8a3e4d1b303d377412e2fbc649535d92b53ca0c"
+      "bytes": 3492659,
+      "sha": "fc8c5e8765016d8159f0dba23202e722d649c2ed"
     },
     {
       "path": "games/prodigy/3-15-3/index.html",
