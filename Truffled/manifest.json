@@ -2387,43 +2387,43 @@
     },
     {
       "path": "gamefile/BlackJack.html",
-      "bytes": 6223,
-      "sha": "74f512e5fa6bed2f88618958b65d5764b33f8794"
+      "bytes": 5952,
+      "sha": "a7a7214c91dae312038d7bc7bfd578cd3d4b1613"
     },
     {
       "path": "gamefile/dadish.html",
-      "bytes": 3393,
-      "sha": "a49e8351c1560212aa65c899b7acfa0b18ae827a"
+      "bytes": 2007,
+      "sha": "bc58cf52ad73ede9fa15db411870b92f3d416d73"
     },
     {
       "path": "gamefile/dadish2.html",
-      "bytes": 2099,
-      "sha": "2bd49172cf43d9ea889fa3eedf223ff53353b9db"
+      "bytes": 2231,
+      "sha": "d97acea0b8a048c2bb62c0d3d8db76b0ee6c41a5"
     },
     {
       "path": "gamefile/daily.html",
-      "bytes": 1883,
-      "sha": "e3ef657cf05ebfe113b13c2928c09a5f6ac83789"
+      "bytes": 1969,
+      "sha": "eb30752da0abf2568238d6d8ca2b8f4bb561375d"
     },
     {
       "path": "gamefile/falloutt.html",
-      "bytes": 5376,
-      "sha": "8316a41d1a6813c07af27e9138ee4f13df76868d"
+      "bytes": 5112,
+      "sha": "db30ae22c7f119e4ffd709bc75e3fa4abc28d7cb"
     },
     {
       "path": "gamefile/fnac.html",
-      "bytes": 2057,
-      "sha": "3c02987d781eb05d6d50f79d88b7abf12de65ce6"
+      "bytes": 1786,
+      "sha": "30d5285ce5f900bb267b748f932fcd89ea1cd2dd"
     },
     {
       "path": "gamefile/fnac2.html",
-      "bytes": 2058,
-      "sha": "7a512c64c48fa850bcd31510e6023a0d29d4683d"
+      "bytes": 1787,
+      "sha": "abe47be4fe98be27900d6d61c12fe0efb56cb398"
     },
     {
       "path": "gamefile/gbase.html",
-      "bytes": 16106,
-      "sha": "ed8891c6af53c1291435ff9a561a216a9ea66e67"
+      "bytes": 15835,
+      "sha": "8f6e2614d3ac5c8902d8a55464d10dd95d5155bf"
     },
     {
       "path": "gamefile/gd.html",
@@ -2432,38 +2432,38 @@
     },
     {
       "path": "gamefile/little2.html",
-      "bytes": 6441,
-      "sha": "5d3ea0183a264158100f73dc2fed39163fdb7b6a"
+      "bytes": 5564,
+      "sha": "7fcad3c8bb8c60246a4e651e481aaf9cdceb4dcb"
     },
     {
       "path": "gamefile/minesweepermania.html",
-      "bytes": 1774,
-      "sha": "02e30b331c25bb703ba4f6ccfd1c05b3560874e5"
+      "bytes": 1503,
+      "sha": "1994978da26e319d61e42ff9ea418fe03b659c32"
     },
     {
       "path": "gamefile/monk.html",
-      "bytes": 33834,
-      "sha": "f0e0553afdb203760e0e9976f123e290dfb82576"
+      "bytes": 33419,
+      "sha": "26a81950fd809fc28d9bb34b8960e69e7659202d"
     },
     {
       "path": "gamefile/omnomrun.html",
-      "bytes": 3206,
-      "sha": "25ee081047b5c99cff58aff6618ae405657df9f9"
+      "bytes": 2556,
+      "sha": "04f4507b1a35387a71a1f5a989689531d29979f1"
     },
     {
       "path": "gamefile/spelunky.html",
-      "bytes": 1849,
-      "sha": "42536372bf9da490821bb0d0fb61f819ce1b31d7"
+      "bytes": 1585,
+      "sha": "3d5a63a4334fcaa52e4a6d311a82872b015387f5"
     },
     {
       "path": "gamefile/superoliverworld.html",
-      "bytes": 2404,
-      "sha": "c31d1521db26ca014ab89a2573755cece583d0db"
+      "bytes": 1901,
+      "sha": "7a29659310d3e9accb38c85926f7ed5fe861e5c8"
     },
     {
       "path": "gamefile/wbwwb.html",
-      "bytes": 3654,
-      "sha": "d0976373ebf44fe0c2ac524013076c081595c669"
+      "bytes": 3383,
+      "sha": "38c81e3849debe023634ca0b083b763af235abde"
     },
     {
       "path": "games/30dolar/▶.js",
@@ -3517,8 +3517,8 @@
     },
     {
       "path": "games/30dolar/index.html",
-      "bytes": 25349,
-      "sha": "3dae28578e532b411d55b88fbcbfcb28dca70ae2"
+      "bytes": 24847,
+      "sha": "31596ab0a64bd0fee6ef202ab537dc1f4677b4e0"
     },
     {
       "path": "games/30dolar/lib/howler.min.js",
@@ -4057,8 +4057,8 @@
     },
     {
       "path": "games/beemovie/index.html",
-      "bytes": 5974,
-      "sha": "9ad87a9a357735e2d83c08f253cd573d21bd0b0c"
+      "bytes": 5703,
+      "sha": "837a0df98fad632143485dbd3882772a324e5b8f"
     },
     {
       "path": "games/beemovie/Play.js",
@@ -4417,8 +4417,8 @@
     },
     {
       "path": "games/bts/index.html",
-      "bytes": 5340,
-      "sha": "b35be309df115747594e513f61a5e82874270c5e"
+      "bytes": 4870,
+      "sha": "029403f0c51a1761cd0a30184a84fc0311c46acd"
     },
     {
       "path": "games/bts/jquery-3.4.1.min.js",
@@ -5057,103 +5057,103 @@
     },
     {
       "path": "games/fnf/aethos.html",
-      "bytes": 3981,
-      "sha": "c37387f2ca89c6c1321325e790a262a901d2a988"
+      "bytes": 3571,
+      "sha": "2984cd5f02ac281c7457a1c4ae0a12b385eb7e1a"
     },
     {
       "path": "games/fnf/atrocity.html",
-      "bytes": 5330,
-      "sha": "dddacf8eab49adf9a7fb0b7b6157410c6697fc9b"
+      "bytes": 5066,
+      "sha": "dbdc133b805f56a82c0c6241dbd249dfa0e4b5d1"
     },
     {
       "path": "games/fnf/bopcity.html",
-      "bytes": 3546,
-      "sha": "6fc944feab80d0f2bcf0325032ad8a8bb717c504"
+      "bytes": 3145,
+      "sha": "3a21e5733c3fe24002a2031b3b10344a76d2dd90"
     },
     {
       "path": "games/fnf/garcello.html",
-      "bytes": 3341,
-      "sha": "7a18de22cfc9b0a2b78ae3f37d3bcfd0fa8196d4"
+      "bytes": 3070,
+      "sha": "6ec91ecf6d335d5e380388d196fbb3d0f917f5a0"
     },
     {
       "path": "games/fnf/hex.html",
-      "bytes": 3299,
-      "sha": "4a33bd461b15b8095f25795748784f369c5fb03e"
+      "bytes": 3028,
+      "sha": "4c402d236bc28f0c0d00b17cce316747e2a1dc0b"
     },
     {
       "path": "games/fnf/kapi.html",
-      "bytes": 3618,
-      "sha": "2a3b43edf997372073ef92097582b564e40904b0"
+      "bytes": 3347,
+      "sha": "591554bf21982dffe6e888f73cbe7f0b1b81cea1"
     },
     {
       "path": "games/fnf/mariomadness.html",
-      "bytes": 7497,
-      "sha": "87781ef8d07d3fbe2d38ee2482ba8b7b7ae762a7"
+      "bytes": 7226,
+      "sha": "7fb65d7e15603bb755fe2a3a3c177b4d1a4ff4e9"
     },
     {
       "path": "games/fnf/miku.html",
-      "bytes": 3229,
-      "sha": "f2dd2d93f419ce9e8daac66447513166e0438880"
+      "bytes": 2958,
+      "sha": "109769d26402b13f30a2a76a69bbe6720b5d2c19"
     },
     {
       "path": "games/fnf/nonsense.html",
-      "bytes": 3056,
-      "sha": "c72ac1beea666b78a8c665bf667c37cb8ef30247"
+      "bytes": 2792,
+      "sha": "d1792040e250d68fffe257e85e44dfac689dabb5"
     },
     {
       "path": "games/fnf/rewrite.html",
-      "bytes": 3544,
-      "sha": "60d7c1981f09a7e3bcf98ee661ed0065c2442668"
+      "bytes": 3134,
+      "sha": "7425edb7b8aed361ff03956b4a7c1f97a8b3cdca"
     },
     {
       "path": "games/fnf/rewrite2.html",
-      "bytes": 5347,
-      "sha": "22de37aefffffd28fac55f9f9a8e59191afa2ad3"
+      "bytes": 4584,
+      "sha": "04f0e0b9da8699cd8ad766e7a58f5ad1059b2775"
     },
     {
       "path": "games/fnf/ron.html",
-      "bytes": 3986,
-      "sha": "c055d16c384f07d70b9e49ae22589955286fb481"
+      "bytes": 3722,
+      "sha": "b4ebffb74a56d58f892946a76d79733807838634"
     },
     {
       "path": "games/fnf/shaggy.html",
-      "bytes": 3302,
-      "sha": "88d2962a3750767cea0ca79f56214b70a1fbaed3"
+      "bytes": 3031,
+      "sha": "3c48967bd4206403e5446c0d7984f6cbfc5f304b"
     },
     {
       "path": "games/fnf/shaggyxmatt.html",
-      "bytes": 3407,
-      "sha": "b91ce051c7099f6e55775256adeba666811077dc"
+      "bytes": 3136,
+      "sha": "03dc15ba1edba0b815b92eb96b737a2a27bdfab1"
     },
     {
       "path": "games/fnf/shucksv2.html",
-      "bytes": 3516,
-      "sha": "68c4053262c3ac712feff09a0215a2eb7d3fb5c0"
+      "bytes": 3245,
+      "sha": "f5b37d1a5bad7f5f11d870c08bab1da435d301f4"
     },
     {
       "path": "games/fnf/tord.html",
-      "bytes": 3031,
-      "sha": "69e8109be71b54b10e26c11d55cb96dc1ac9f1f1"
+      "bytes": 2767,
+      "sha": "dbbce4464c26347c28daf0bbca37e8196a2e84ac"
     },
     {
       "path": "games/fnf/tricky.html",
-      "bytes": 4624,
-      "sha": "fab3ee87a1c975659775d5383176c425767e2df9"
+      "bytes": 4262,
+      "sha": "12648897787d544f21cd96b5b1ac069d96c29012"
     },
     {
       "path": "games/fnf/TWIDDLEFINGER.html",
-      "bytes": 3823,
-      "sha": "9c7070944478ae42a5607cd4e29e9851236c551d"
+      "bytes": 3559,
+      "sha": "040a5f43293e1d94277ab853f16e5845a080de81"
     },
     {
       "path": "games/fnf/whitty.html",
-      "bytes": 3299,
-      "sha": "9e82ca71a6c714a9b57761da5e1b0cb4d12da95a"
+      "bytes": 3028,
+      "sha": "692b636ff73d3cd19d2eed9d29dfbc61e0366322"
     },
     {
       "path": "games/fnf/zardy.html",
-      "bytes": 3236,
-      "sha": "0f574f5f4c6fcca8a3be895a3f1aec06a4be6bef"
+      "bytes": 2965,
+      "sha": "03e6d5be36b093e4fd3dc8457405b739b5c2936b"
     },
     {
       "path": "games/gta/gta.zip.part1",
@@ -5487,8 +5487,8 @@
     },
     {
       "path": "games/JumboMario/index.html",
-      "bytes": 2631,
-      "sha": "f1017ee2bcdf4ed11f08a3b32c81ddf2430be0ad"
+      "bytes": 2360,
+      "sha": "c764eb93165a40fe5ab4750d34c0b5c2238cf96a"
     },
     {
       "path": "games/JumboMario/resources/0000.mp3",
@@ -5742,8 +5742,8 @@
     },
     {
       "path": "games/knifehit/assets/swag-api.js",
-      "bytes": 77145,
-      "sha": "bd2238dfd7c4080a37d475dc73935ad0ec524932"
+      "bytes": 1473,
+      "sha": "b1e928f25e7bff893cb4e54d12273f405e6d3d29"
     },
     {
       "path": "games/knifehit/c2runtime.js",
@@ -6022,8 +6022,8 @@
     },
     {
       "path": "games/knifehit/index.html",
-      "bytes": 3857,
-      "sha": "04adc292e911555a3640b512694980b667c467ce"
+      "bytes": 3555,
+      "sha": "5c629a2a32c0755fa5a9e2e47bdbe4534325cdba"
     },
     {
       "path": "games/knifehit/jquery-2.1.1.min.js",
@@ -6207,8 +6207,8 @@
     },
     {
       "path": "games/limbo/index.html",
-      "bytes": 2005,
-      "sha": "8fec273b5a922de5b478af970e4582be9809bf1d"
+      "bytes": 1770,
+      "sha": "dbf5c6f489aaa1ddfa18c5ca9fd1a2419f92c902"
     },
     {
       "path": "games/linerider/swf.swf",
@@ -6257,8 +6257,8 @@
     },
     {
       "path": "games/littlealchemy/index.html",
-      "bytes": 18345,
-      "sha": "a25e898e106d4b5121682ee135cfb5e2a0a400ef"
+      "bytes": 16763,
+      "sha": "9e5569cf103404d754d48cee813238baabe2a666"
     },
     {
       "path": "games/littlealchemy/js/alchemy.580.js",
@@ -6297,13 +6297,8 @@
     },
     {
       "path": "games/littlealchemy/js/jquery.min.js",
-      "bytes": 84699,
-      "sha": "ebf6ec074de83f40a467067c936c4528ba027c78"
-    },
-    {
-      "path": "games/littlealchemy/js/OgRTanTSyNlCptY7QtgVJL4dWJA.js",
-      "bytes": 4482,
-      "sha": "1c3051499ba29f4df1280653cfb93c2bcc051217"
+      "bytes": 84245,
+      "sha": "e5ace116b6f53cfec96eb5175ecd36f727ad4047"
     },
     {
       "path": "games/littlealchemy/resources/base.580.json",
@@ -6312,8 +6307,8 @@
     },
     {
       "path": "games/littlealchemy/resources/en/broadcast.580.json",
-      "bytes": 208,
-      "sha": "722546c70c7a33b8a2bed312255aacf058a5f8fd"
+      "bytes": 93,
+      "sha": "00dacfc0b6a7858a4896e4feadcac90ca4a02400"
     },
     {
       "path": "games/littlealchemy/resources/en/languagePack.580.json",
@@ -6322,8 +6317,8 @@
     },
     {
       "path": "games/littlealchemy/resources/en/menu.html",
-      "bytes": 5012,
-      "sha": "f9868a5da7354a8f5707aa70ba17a1526cea576c"
+      "bytes": 4748,
+      "sha": "f1dfbe9cf14f820639a1523400b59e7b2eb2b13d"
     },
     {
       "path": "games/littlealchemy/resources/en/names.580.json",
@@ -6332,13 +6327,13 @@
     },
     {
       "path": "games/littlealchemy/resources/en/notifications.html",
-      "bytes": 1102,
-      "sha": "48b642ad22f1979e0b7b432469a3495c82294c32"
+      "bytes": 838,
+      "sha": "06f7d14b79798e4943f3693121bff3411ca9da2c"
     },
     {
       "path": "games/littlealchemy/resources/en/templates.html",
-      "bytes": 2713,
-      "sha": "76c7e74ab72f328af650b187515ba12e399c57df"
+      "bytes": 2449,
+      "sha": "4913bc60f579cccc2ec15e8b42a4e92fda80004f"
     },
     {
       "path": "games/littlealchemy/resources/images.580.json",
@@ -6427,8 +6422,8 @@
     },
     {
       "path": "games/lvldevil/index.html",
-      "bytes": 2347,
-      "sha": "e5298d69c203d399bad5959a62e7a55319ad9457"
+      "bytes": 1536,
+      "sha": "c3abbfb73afdc8baab049a3ffed656a5f762f42b"
     },
     {
       "path": "games/lvldevil/Level Devil.js",
@@ -6446,14 +6441,9 @@
       "sha": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
     },
     {
-      "path": "games/lvldevil/patch/poki-sdk-core-v2.263.0.js",
-      "bytes": 173433,
-      "sha": "eed240ba9475eebd15b29ea1c9f6c39f812996d7"
-    },
-    {
       "path": "games/lvldevil/patch/poki-sdk.js",
-      "bytes": 3218,
-      "sha": "064442a7c35c244ec80ce027ecd308eb79093d3d"
+      "bytes": 555,
+      "sha": "f9ddb194d50c34161c3b94f2303a5ddd34ab5192"
     },
     {
       "path": "games/meatboy/swf.swf",
@@ -6497,8 +6487,8 @@
     },
     {
       "path": "games/mk7/index.html",
-      "bytes": 1070,
-      "sha": "64768ccb54523711f6a2b5a1e8a0c6d4d8dd61a9"
+      "bytes": 806,
+      "sha": "2c1bb10ec22850b97dc6fc4a6b9fd1e75089fcc2"
     },
     {
       "path": "games/mk7/rom.cci.part1",
@@ -6672,13 +6662,13 @@
     },
     {
       "path": "games/monster-tracks/index.html",
-      "bytes": 43450,
-      "sha": "d7a6bc4f05344aa4651713c7e0725305119daf61"
+      "bytes": 42806,
+      "sha": "74607ac506f538d247ebf341627a509a689ec234"
     },
     {
       "path": "games/monster-tracks/sdk.js",
-      "bytes": 30548,
-      "sha": "9fa389fb7bacaadde514f2ded4def10dde340f0b"
+      "bytes": 555,
+      "sha": "f9ddb194d50c34161c3b94f2303a5ddd34ab5192"
     },
     {
       "path": "games/monster-tracks/webapp/baloo2.woff",
@@ -7002,8 +6992,8 @@
     },
     {
       "path": "games/osu/index.html",
-      "bytes": 1293,
-      "sha": "6283f6630fa09edf3a93114ad57b046b7d739364"
+      "bytes": 1011,
+      "sha": "735e8d3d0989d2e508af4025bf652508e09cf51b"
     },
     {
       "path": "games/osu/main.js",
@@ -7132,8 +7122,8 @@
     },
     {
       "path": "games/OvO2/index.html",
-      "bytes": 1574,
-      "sha": "d244890fa75c3aef1d89def47a51b4675f243141"
+      "bytes": 1254,
+      "sha": "bc0ab4032828c959c99ecd610b6c625fd4330f4d"
     },
     {
       "path": "games/OvO2/main course.json",
@@ -7202,8 +7192,8 @@
     },
     {
       "path": "games/OvoDimensions/index.html",
-      "bytes": 5661,
-      "sha": "9032c553e5d37e205f9737c08730e2c5ac7a1bfa"
+      "bytes": 5061,
+      "sha": "f2bdc647b38c5fedb4025c611dd25ecf24af199f"
     },
     {
       "path": "games/OvoDimensions/jquery-3.4.1.min.js",
@@ -7252,8 +7242,8 @@
     },
     {
       "path": "games/parappa2/index.html",
-      "bytes": 5902,
-      "sha": "9ea094aab851a163632956b4b4060f575eda2833"
+      "bytes": 5631,
+      "sha": "dfb3230f420dc3be321ab2d4ac79f6c14fb15330"
     },
     {
       "path": "games/parappa2/parappa.iso.part1",
@@ -8632,8 +8622,8 @@
     },
     {
       "path": "games/pegg/deluxe/index.html",
-      "bytes": 816,
-      "sha": "7f2b72784d3515d27bab8bdf18a6aff9dd9a6994"
+      "bytes": 534,
+      "sha": "83df686f22a44b45911b7702ea7c31ab897373d5"
     },
     {
       "path": "games/pegg/deluxe/state.bin.part1",
@@ -8717,8 +8707,8 @@
     },
     {
       "path": "games/pegg/extreme/index.html",
-      "bytes": 818,
-      "sha": "3f562af34b0f3f88d451f971ab2769cd70bebfc2"
+      "bytes": 536,
+      "sha": "ff17b789355da04e0c553e170f0485527aee1bab"
     },
     {
       "path": "games/pegg/extreme/state.bin.part1",
@@ -8862,8 +8852,8 @@
     },
     {
       "path": "games/pegg/nights/index.html",
-      "bytes": 816,
-      "sha": "f97f37ce5dfc9702996b8b7fc0a5461d676b0b4b"
+      "bytes": 534,
+      "sha": "25fc60c11474cb36c5d969b3b4592ceb73ca3d57"
     },
     {
       "path": "games/pegg/nights/state.bin.part1",
@@ -8977,8 +8967,8 @@
     },
     {
       "path": "games/pegg/pego/index.html",
-      "bytes": 817,
-      "sha": "14b8ed0d725f435bf767803c48d5f0ccadc07a27"
+      "bytes": 535,
+      "sha": "3a83cc37353528516e98c7f7fe4d5746b4666c5b"
     },
     {
       "path": "games/pegg/pego/state.bin.part1",
@@ -9077,8 +9067,8 @@
     },
     {
       "path": "games/pegg/wow/index.html",
-      "bytes": 818,
-      "sha": "7bddb5c48cfe251020e94d777cbd620b11c0b49d"
+      "bytes": 536,
+      "sha": "36a54c3f0a18cc2074fba525ada9f4799a19598e"
     },
     {
       "path": "games/pegg/wow/state.bin.part1",
@@ -9442,8 +9432,8 @@
     },
     {
       "path": "games/polytrack/index.html",
-      "bytes": 653,
-      "sha": "b2a396a43563d1984fc38cd185feb0f3438f7c7e"
+      "bytes": 389,
+      "sha": "4858bc91208ee3ff38d33d9bb8b57f3c3c9f56a4"
     },
     {
       "path": "games/polytrack/lib/ammo.wasm.js",
@@ -9912,8 +9902,8 @@
     },
     {
       "path": "games/prodigy/1-10-0/js/game.min.js",
-      "bytes": 1205925,
-      "sha": "44e20ca5c60adb76d95406abd6ff4a0835a29ff7"
+      "bytes": 1205764,
+      "sha": "317b0ec4e45885b96f6e37c85538ccc3d9e0f365"
     },
     {
       "path": "games/prodigy/1-10-0/js/lodash.min.js",
@@ -10072,8 +10062,8 @@
     },
     {
       "path": "games/prodigy/1-11-0/js/game.min.js",
-      "bytes": 1171039,
-      "sha": "a03b7d074a8c961133e73fbce3c67da6c16a617b"
+      "bytes": 1170877,
+      "sha": "c4d5a85db80c1bc84b838561210056c0fa0d5088"
     },
     {
       "path": "games/prodigy/1-11-0/js/phaser.min.js",
@@ -10082,8 +10072,8 @@
     },
     {
       "path": "games/prodigy/1-11-0/js/unmodded-game.min.js",
-      "bytes": 1164613,
-      "sha": "66f5dd2e3e853ac39e0b7a9404c696e7ad48cf55"
+      "bytes": 1164451,
+      "sha": "5458f838889ef6e870f253fde599c0d5c6cc5f56"
     },
     {
       "path": "games/prodigy/1-16-5/assets/audio/voice-1.mp3",
@@ -10232,8 +10222,8 @@
     },
     {
       "path": "games/prodigy/1-16-5/js/game.min.js",
-      "bytes": 1221226,
-      "sha": "4a024a080b70b636d7a24e454d402bdc37e6ad72"
+      "bytes": 1221062,
+      "sha": "125feb690638a492896ff303db8bc6b4b95ef995"
     },
     {
       "path": "games/prodigy/1-16-5/js/phaser.min.js",
@@ -10242,8 +10232,8 @@
     },
     {
       "path": "games/prodigy/1-16-5/js/unmodded-game.min.js",
-      "bytes": 943442,
-      "sha": "3917876e8dbb81fe243c270e04ab1b1ca6531c1c"
+      "bytes": 943302,
+      "sha": "3ada7b517fb7b629b4b0452e574e1d9945bc5c7e"
     },
     {
       "path": "games/prodigy/1-17-0/assets/audio/voice-1.mp3",
@@ -10362,8 +10352,8 @@
     },
     {
       "path": "games/prodigy/1-17-0/js/game.min.js",
-      "bytes": 1293129,
-      "sha": "b75759a1f9699c80a305877c30db669957cdf9b5"
+      "bytes": 1292965,
+      "sha": "cb20eea8c61986aaf0dccc6205a7c4f8c93e8cdd"
     },
     {
       "path": "games/prodigy/1-17-0/js/lodash.js",
@@ -10492,8 +10482,8 @@
     },
     {
       "path": "games/prodigy/1-18-2/js/game.min.js",
-      "bytes": 1350079,
-      "sha": "ac051044f6e4c5e054f297e09492d0326de91858"
+      "bytes": 1349918,
+      "sha": "8ede3199132054c5e0f7066ffc21414b1c81badd"
     },
     {
       "path": "games/prodigy/1-18-2/js/phaser.min.js",
@@ -10502,8 +10492,8 @@
     },
     {
       "path": "games/prodigy/1-18-2/js/unmodded-game.min.js",
-      "bytes": 1345835,
-      "sha": "f6edff3f1b516f39ffff0d5fc09bc63bbe0ac16f"
+      "bytes": 1345674,
+      "sha": "14e8ef712850b4ff6d89061c67f9e80237b1d567"
     },
     {
       "path": "games/prodigy/1-22-1/assets/data/map-forest-a3.json",
@@ -10627,8 +10617,8 @@
     },
     {
       "path": "games/prodigy/1-22-1/js/game.min.js",
-      "bytes": 1443174,
-      "sha": "3e92de42dc33ce45f4eb3bb43824da6d07ea761c"
+      "bytes": 1443013,
+      "sha": "b5c745497ba02d98b9264ec113a0af50b7d4eecb"
     },
     {
       "path": "games/prodigy/1-22-1/js/phaser.min.js",
@@ -10732,8 +10722,8 @@
     },
     {
       "path": "games/prodigy/1-24-0/js/game.min.js",
-      "bytes": 1853033,
-      "sha": "e566e3687842f25b25bd32428ef388984e2a510d"
+      "bytes": 1852871,
+      "sha": "27b4df2e712fbcdcf8087fb8291f979faba21049"
     },
     {
       "path": "games/prodigy/1-24-0/js/phaser.min.js",
@@ -10747,8 +10737,8 @@
     },
     {
       "path": "games/prodigy/1-24-0/js/unmodded-game.min.js",
-      "bytes": 1839478,
-      "sha": "c2b49197fe926379ebc6147a4f574af86c6c5aa1"
+      "bytes": 1839316,
+      "sha": "8ff7f55d945e2fdd466ea67887547a1b8d576e0e"
     },
     {
       "path": "games/prodigy/1-30-0/assets/data/map-forest-a3.json",
@@ -10852,8 +10842,8 @@
     },
     {
       "path": "games/prodigy/1-30-0/js/game.min.js",
-      "bytes": 1701161,
-      "sha": "d17998ecb710efa77692f52457ccad61eca54135"
+      "bytes": 1700999,
+      "sha": "fc68e30e80975e66d1b4aee4518d3946c31a378d"
     },
     {
       "path": "games/prodigy/1-30-0/js/mod-handler.js",
@@ -10872,8 +10862,8 @@
     },
     {
       "path": "games/prodigy/1-30-0/js/unmodded-game.min.js",
-      "bytes": 1696590,
-      "sha": "f4891759e800d4d5fe9ab86ae227ab7e7f432ad9"
+      "bytes": 1696428,
+      "sha": "f73ee86dd403f5d2e2d0592dd1adc9749480923f"
     },
     {
       "path": "games/prodigy/1-35-2/assets/data/maps/map-dyno-a0.json",
@@ -10942,8 +10932,8 @@
     },
     {
       "path": "games/prodigy/1-35-2/js/game.min.js",
-      "bytes": 1811249,
-      "sha": "3d252284315b6a3214f845226683b292583e2829"
+      "bytes": 1811088,
+      "sha": "71d31d51016b16164b0727c43ea0de8c933d3e88"
     },
     {
       "path": "games/prodigy/1-35-2/js/phaser.min.js",
@@ -10977,8 +10967,8 @@
     },
     {
       "path": "games/prodigy/1-37-0/js/game.min.js",
-      "bytes": 1885756,
-      "sha": "7cd2f669140adc15d70e9e3a5c780fd7456c8856"
+      "bytes": 1885594,
+      "sha": "a02396d03bf5788b92c031c889386fc00b26294f"
     },
     {
       "path": "games/prodigy/1-37-0/js/phaser.min.js",
@@ -10987,8 +10977,8 @@
     },
     {
       "path": "games/prodigy/1-37-0/js/unmodded-game.min.js",
-      "bytes": 1514295,
-      "sha": "ba8091dffa6f54b884848f0facefe4b1f061fe74"
+      "bytes": 1514155,
+      "sha": "7f8d64f1e465133ec38122b3f93707edfa91c7ad"
     },
     {
       "path": "games/prodigy/1-39-0/images/general-login/1/general-login.json",
@@ -11012,8 +11002,8 @@
     },
     {
       "path": "games/prodigy/1-39-0/js/game.min.js",
-      "bytes": 2041480,
-      "sha": "a284201a88adc41d25cfd8449a6e46e5c4ca55b6"
+      "bytes": 2040533,
+      "sha": "c1351dea6b615e548330d3313d774b57e93bf6c1"
     },
     {
       "path": "games/prodigy/1-39-0/js/phaser-spine.min.js",
@@ -11027,8 +11017,8 @@
     },
     {
       "path": "games/prodigy/1-39-0/js/unmodded-game.min.js",
-      "bytes": 2036894,
-      "sha": "b32464e392dd3c05731c6023b3bfc8e04f3fc876"
+      "bytes": 2035947,
+      "sha": "63c56dda9032245fec163f13e0d04a9b288c6e2b"
     },
     {
       "path": "games/prodigy/1-46-2/assets/images/general-login/1/general-login.json",
@@ -11052,8 +11042,8 @@
     },
     {
       "path": "games/prodigy/1-46-2/js/game.min.js",
-      "bytes": 2211397,
-      "sha": "7eb226f5590ca1186ba2f8a644bf0a20fcb98a21"
+      "bytes": 2210094,
+      "sha": "90ad456650360f8a14442299609d85475f4d412c"
     },
     {
       "path": "games/prodigy/1-46-2/js/lodash.min.js",
@@ -11077,8 +11067,8 @@
     },
     {
       "path": "games/prodigy/1-46-2/js/unmodded-game.min.js",
-      "bytes": 2205654,
-      "sha": "fe4fa3f3cf38adcfd9538ce31d19be0fb27d96d4"
+      "bytes": 2204351,
+      "sha": "5faad44f52172c73e140d9460f63fc1a7931e4a0"
     },
     {
       "path": "games/prodigy/1-50-0/images/general-login/1/general-login.json",
@@ -11112,8 +11102,8 @@
     },
     {
       "path": "games/prodigy/1-50-0/js/game.min.js",
-      "bytes": 2255022,
-      "sha": "3fcd447c9daa78182753d3c81dd53452d9f87cdc"
+      "bytes": 2253662,
+      "sha": "1606319b0dc90a950fe6ff44cf2cebd55392a673"
     },
     {
       "path": "games/prodigy/1-50-0/js/lodash.min.js",
@@ -11137,8 +11127,8 @@
     },
     {
       "path": "games/prodigy/1-50-0/js/unmodded-game.min.js",
-      "bytes": 2258364,
-      "sha": "f7d36be3abd0d41e20e85c6367d95135b63097f6"
+      "bytes": 2257004,
+      "sha": "720973be8d08579fc10999d2bf2c17ad06df2fa8"
     },
     {
       "path": "games/prodigy/1-51-0/images/general-login/1/general-login.json",
@@ -11162,8 +11152,8 @@
     },
     {
       "path": "games/prodigy/1-51-0/js/game.min.js",
-      "bytes": 2145027,
-      "sha": "58213d13a30c71b35fb99aaaa84892102d060940"
+      "bytes": 2143667,
+      "sha": "e957851430b6e3b16c63b49ef2b9970d4c48bcfa"
     },
     {
       "path": "games/prodigy/1-51-0/js/lodash.min.js",
@@ -11182,8 +11172,8 @@
     },
     {
       "path": "games/prodigy/1-51-0/js/unmodded-game.min.js",
-      "bytes": 2146831,
-      "sha": "e0061408e372907d021e8f6669ddca6013337dbf"
+      "bytes": 2145471,
+      "sha": "55f1d84de03bf2d236afa63659ca5307e51a009c"
     },
     {
       "path": "games/prodigy/1-60-0/data/store/34/store-data.json",
@@ -11217,8 +11207,8 @@
     },
     {
       "path": "games/prodigy/1-60-0/js/game.min.js",
-      "bytes": 2343775,
-      "sha": "11afafeb7b8b18907cfca7826e028e5e0ee3bb3f"
+      "bytes": 2342415,
+      "sha": "225ea5861680e54fe11c3212ea0647f39b6eb48e"
     },
     {
       "path": "games/prodigy/1-60-0/js/lodash.min.js",
@@ -11242,8 +11232,8 @@
     },
     {
       "path": "games/prodigy/1-60-0/js/unmodded-game.min.js",
-      "bytes": 2341555,
-      "sha": "556998303ae3493c489e9b55fb4e625b3933c8a6"
+      "bytes": 2340195,
+      "sha": "7ab449b217f9f44040025be2799da41c0b4ddeaf"
     },
     {
       "path": "games/prodigy/1-70-0/images/general-login/1/general-login.json",
@@ -11267,8 +11257,8 @@
     },
     {
       "path": "games/prodigy/1-70-0/js/game.min.js",
-      "bytes": 2506866,
-      "sha": "4aa66cb5d5ba974fd877359226e5aa52322717ab"
+      "bytes": 2505510,
+      "sha": "8ccd086b4c3b3c5b7afb9e19c7ac48acc000dc1a"
     },
     {
       "path": "games/prodigy/1-70-0/js/lodash.min.js",
@@ -11302,8 +11292,8 @@
     },
     {
       "path": "games/prodigy/1-70-0/js/unmodded-game.min.js",
-      "bytes": 2501943,
-      "sha": "d32e7430770b995e514a0abf9c29080bea9c21fa"
+      "bytes": 2500587,
+      "sha": "e01d283903dba916eacc81f63ee9f909f4191b21"
     },
     {
       "path": "games/prodigy/1-80-0/images/general-login/1/general-login.json",
@@ -11332,8 +11322,8 @@
     },
     {
       "path": "games/prodigy/1-80-0/js/game.min.js",
-      "bytes": 2533509,
-      "sha": "58c21ab2ae6e38a0b86357cadf85b58cb531bd6a"
+      "bytes": 2532153,
+      "sha": "5992dd9b5500e529ce6e578671f3405fc40ee5a7"
     },
     {
       "path": "games/prodigy/1-80-0/js/lodash.min.js",
@@ -11357,8 +11347,8 @@
     },
     {
       "path": "games/prodigy/1-80-0/js/unmodded-game.min.js",
-      "bytes": 2533261,
-      "sha": "93942706caf3b29a1ec73e39ede8a4180dc4b8cf"
+      "bytes": 2531905,
+      "sha": "f13719f21deb0b8bae900c76b7c742459752882f"
     },
     {
       "path": "games/prodigy/1-90-0/images/general-login/1/general-login.json",
@@ -11387,8 +11377,8 @@
     },
     {
       "path": "games/prodigy/1-90-0/js/game.min.js",
-      "bytes": 2830699,
-      "sha": "a18f0873d89deb53307ba277e757e9b20c57a5ad"
+      "bytes": 2828958,
+      "sha": "33dd15d22e0fceab05e67cf58861a4850e0833e7"
     },
     {
       "path": "games/prodigy/1-90-0/js/lodash.min.js",
@@ -11412,8 +11402,8 @@
     },
     {
       "path": "games/prodigy/1-90-0/js/unmodded-game.min.js",
-      "bytes": 2830577,
-      "sha": "fccb2191e246a480167a8cc67aae816dbae90f53"
+      "bytes": 2828836,
+      "sha": "01c5817a7b7f51fd9ee29905e4cb434a3a07175c"
     },
     {
       "path": "games/prodigy/2-20-0/assets/data/data.json",
@@ -11442,8 +11432,8 @@
     },
     {
       "path": "games/prodigy/2-20-0/js/game.min.js",
-      "bytes": 3865950,
-      "sha": "2e3d185b85c8503a52dbf887d1f2d3d389db5a04"
+      "bytes": 3858613,
+      "sha": "479b413a79e75e210fdab5323f6bf5541d197702"
     },
     {
       "path": "games/prodigy/2-20-0/js/lodash.min.js",
@@ -11502,8 +11492,8 @@
     },
     {
       "path": "games/prodigy/2-30-0/js/game.min.js",
-      "bytes": 4215149,
-      "sha": "54e5b9ddc84e53c9d532f90d5990a3908d4c7d77"
+      "bytes": 4207484,
+      "sha": "870623d2bb99a8036ae6858fa8d9117ff02fd80c"
     },
     {
       "path": "games/prodigy/2-30-0/js/game.min.js.bak",
@@ -11532,8 +11522,8 @@
     },
     {
       "path": "games/prodigy/2-30-0/js/unmodded.game.min.js",
-      "bytes": 4212002,
-      "sha": "5b9b5bcdc49faccb3b819539a1e0ab919bcd8dfb"
+      "bytes": 4204337,
+      "sha": "95c0086195d2fbbf5fb00cc92f317c4da7088951"
     },
     {
       "path": "games/prodigy/2-45-0/assets/data/prodigy-game.json",
@@ -11562,8 +11552,8 @@
     },
     {
       "path": "games/prodigy/2-45-0/js/game.min.js",
-      "bytes": 4968814,
-      "sha": "762eb55f85cd4bffe9707c7c319651c20a0c940d"
+      "bytes": 4961144,
+      "sha": "47b76b7812551796b4438b1c8f78c0918a67553c"
     },
     {
       "path": "games/prodigy/2-45-0/js/lodash.min.js",
@@ -11617,8 +11607,8 @@
     },
     {
       "path": "games/prodigy/2-6-0/js/game.min.js",
-      "bytes": 3496380,
-      "sha": "8fef4ab91ff7e1f3d2e50c3aa33b32807483b1ff"
+      "bytes": 3493035,
+      "sha": "f0bd85bd011b334b5957ec7b83dee62d720bd56d"
     },
     {
       "path": "games/prodigy/2-6-0/js/lodash.min.js",
@@ -11642,8 +11632,8 @@
     },
     {
       "path": "games/prodigy/2-6-0/js/unmodded-game.min.js",
-      "bytes": 3496259,
-      "sha": "768d31be9fa80f5a3be1912f011967df8e2a6367"
+      "bytes": 3492914,
+      "sha": "e8a3e4d1b303d377412e2fbc649535d92b53ca0c"
     },
     {
       "path": "games/prodigy/3-15-3/index.html",
@@ -11657,8 +11647,8 @@
     },
     {
       "path": "games/prodigy/3-15-3/js/game.min.js",
-      "bytes": 7755365,
-      "sha": "264e7490ab2d86d70f15377df187ae09c6fbab5c"
+      "bytes": 7746750,
+      "sha": "15cfd23507daad0a068759d587e228366ac0d0ff"
     },
     {
       "path": "games/prodigy/3-15-3/js/lodash.min.js",
@@ -12147,8 +12137,8 @@
     },
     {
       "path": "games/pvzge/index.html",
-      "bytes": 4242,
-      "sha": "db421e68da0040d70d3dec118fd3aeb752b4ed51"
+      "bytes": 2147,
+      "sha": "a572c78096c8230091844696ad49d46d4c5ad1dc"
     },
     {
       "path": "games/pvzge/index.js",
@@ -12757,8 +12747,8 @@
     },
     {
       "path": "games/scary-path/index.html",
-      "bytes": 3756,
-      "sha": "5c21c485a58ee1442d7d96317a6e60dd6b9a2b26"
+      "bytes": 3355,
+      "sha": "e03be8b4c28f84d91f4fb77663abc4f57606fec7"
     },
     {
       "path": "games/scary-path/localizations/en.csv",
@@ -12897,8 +12887,8 @@
     },
     {
       "path": "games/skibidi-shooter/index.html",
-      "bytes": 2422,
-      "sha": "51ec03ca0949f3caca2e8e9d3d9c4a06f313a131"
+      "bytes": 2158,
+      "sha": "75ee38a5d56f657369b6169278b16fcd7bca23e6"
     },
     {
       "path": "games/skibidi-shooter/media/1.webm",
@@ -12957,8 +12947,8 @@
     },
     {
       "path": "games/skibidi-shooter/scripts/project/main.js",
-      "bytes": 1392,
-      "sha": "9c5d05c514aca7e9f4ca284cb73d9919e7d30dd6"
+      "bytes": 1388,
+      "sha": "d03340de52295d9b64a1fb1899d63e401e7a6f80"
     },
     {
       "path": "games/skibidi-shooter/scripts/project/scriptsInEvents.js",
@@ -12987,8 +12977,8 @@
     },
     {
       "path": "games/slowroads/index.html",
-      "bytes": 4040,
-      "sha": "397c1dc25fa03c3b6b99d71b2529aec3cf1c7340"
+      "bytes": 3776,
+      "sha": "3ba22e6c3337746114a2606ce2ff634b39d715a9"
     },
     {
       "path": "games/slowroads/null",
@@ -13007,8 +12997,8 @@
     },
     {
       "path": "games/slowroads/static/js/main.ca6b3355.chunk.js",
-      "bytes": 694213,
-      "sha": "954f988030685a68be8648265e978eaab040b827"
+      "bytes": 688825,
+      "sha": "c09195fd39d43bae722f2853c15c96530087edc7"
     },
     {
       "path": "games/slowroads/static/media/ambiance_summer_low.0e101ef7.mp3",
@@ -13367,8 +13357,8 @@
     },
     {
       "path": "games/smg/index.html",
-      "bytes": 9280,
-      "sha": "33936b27f21e3d4e274649730c59cba1d9b5cdd3"
+      "bytes": 9044,
+      "sha": "5691c9fd3960dd8165d94cdbc752eeb9afb19798"
     },
     {
       "path": "games/smg/movies-000.data",
@@ -13702,13 +13692,13 @@
     },
     {
       "path": "games/sonic4/index.html",
-      "bytes": 4228,
-      "sha": "e9b59e206688018619aa5355c3a23c08509b3cdf"
+      "bytes": 3836,
+      "sha": "884cf57c40968a3fff76efa9fff6ea030a55867d"
     },
     {
       "path": "games/sonic4/js/index.js",
-      "bytes": 4319,
-      "sha": "b6868dd2c1c7e2b436f95512c36eb4894dee4a6d"
+      "bytes": 4183,
+      "sha": "3a3577e187ec4d26fa94ba93bf6efe5b9d1a872e"
     },
     {
       "path": "games/sonic4/logo.png",
@@ -13912,8 +13902,8 @@
     },
     {
       "path": "games/ten-basket/index.html",
-      "bytes": 1784,
-      "sha": "cbb3f47c62504f6ccd76aa332fe0f8683c8d4b8f"
+      "bytes": 1023,
+      "sha": "34cc26634c3b0e6c95fc234f15bfd5af44bb42ad"
     },
     {
       "path": "games/ten-basket/style.css",
@@ -14057,8 +14047,8 @@
     },
     {
       "path": "games/worlds-hardest-game-3/index.html",
-      "bytes": 3240,
-      "sha": "b7a4590a24b29083f10448980abcbb03310b5ce5"
+      "bytes": 2976,
+      "sha": "e45b3ee73ee888f205a9a3f6b743071d4af92be3"
     },
     {
       "path": "games/worlds-hardest-game-3/ingame_menu.js",
@@ -14944,6 +14934,11 @@
       "path": "png/games/zuma.webp",
       "bytes": 275581,
       "sha": "c2ec0f4c0c2e5906216d429a73ad0671c377cdbf"
+    },
+    {
+      "path": "games/skibidi-shooter/patch/poki-sdk.js",
+      "bytes": 555,
+      "sha": "f9ddb194d50c34161c3b94f2303a5ddd34ab5192"
     }
   ],
   "pending": []

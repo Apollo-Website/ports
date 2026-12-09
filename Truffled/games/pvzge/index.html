@@ -36,61 +36,9 @@
 
   <link rel="stylesheet" type="text/css" href="style.css" />
 
-  <script>
-    (function () {
-      const isGitHubPages = window.location.hostname === 'play.pvzge.com';
 
-      if (isGitHubPages) {
-        // 加载 Google Analytics
-        const gtagScript = document.createElement('script');
-        gtagScript.async = true;
-        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-FNC28KV0ZR';
-        document.head.appendChild(gtagScript);
 
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-FNC28KV0ZR');
 
-        const adsenseScript = document.createElement('script');
-        adsenseScript.async = true;
-        adsenseScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7637695321442015';
-        adsenseScript.crossOrigin = 'anonymous';
-        document.head.appendChild(adsenseScript);
-
-        const fundingScript = document.createElement('script');
-        fundingScript.async = true;
-        fundingScript.src = 'https://fundingchoicesmessages.google.com/i/pub-7637695321442015?ers=1';
-        document.head.appendChild(fundingScript);
-
-        (function () {
-          function signalGooglefcPresent() {
-            if (!window.frames['googlefcPresent']) {
-              if (document.body) {
-                const iframe = document.createElement('iframe');
-                iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;';
-                iframe.style.display = 'none';
-                iframe.name = 'googlefcPresent';
-                document.body.appendChild(iframe);
-              } else {
-                setTimeout(signalGooglefcPresent, 0);
-              }
-            }
-          }
-          signalGooglefcPresent();
-        })();
-      }
-    })();
-  </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXHK7Q7G3Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-  gtag("js", new Date());
-  gtag("config", "G-PXHK7Q7G3Z");
-</script>
 </head>
 
 <body>

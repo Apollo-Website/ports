@@ -15,13 +15,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
 
     <link rel="shortcut icon" type="image/png" href="favicon.png" />
-    <script
-      id="gamebridge-sdk"
-      src="gamebridge.js"
-      data-ad-frequency="30s"
-      data-gameid="cagqsmersfepa3kopn1g"
-    ></script>
-    <script src="pk-sdk.js"></script>
+
+    <script>(function installOfflinePoki() {
+  const noop = () => {};
+  window.PokiSDK = {
+    init: async () => {},
+    setDebug: noop,
+    gameLoadingStart: noop,
+    gameLoadingProgress: noop,
+    gameLoadingFinished: noop,
+    gameplayStart: noop,
+    gameplayStop: noop,
+    customEvent: noop,
+    captureError: noop,
+    happyTime: noop,
+    commercialBreak: async callback => {
+      if (typeof callback === 'function') callback();
+    },
+    rewardedBreak: async () => false,
+    getURLParam: name => new URLSearchParams(location.search).get(name)
+  };
+})();</script>
 
     <script type="text/javascript" src="Dadish 2 Pk.js"></script>
 
@@ -61,15 +75,8 @@
         height: 100%;
       }
     </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXHK7Q7G3Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-  gtag("js", new Date());
-  gtag("config", "G-PXHK7Q7G3Z");
-</script>
+
+
 </head>
   <body>
     <div id="content"></div>

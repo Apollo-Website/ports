@@ -46,7 +46,7 @@ async function initPokiSDK()
 		// fire your function to continue to game
 		}).catch(() => {
 		console.log("Initialized, something went wrong, load you game anyway");
-		pokiinitalized_poki_sdk = true;
+		initalized_poki_sdk = true;
 		// fire your function to continue to game
 		});
 }
