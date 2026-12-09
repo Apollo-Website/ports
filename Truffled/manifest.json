@@ -14999,6 +14999,496 @@
       "path": "games/skibidi-shooter/pathfind.js",
       "bytes": 9981,
       "sha": "a2b3295d82747af9b3ecd2b94b426f2efbb6462a"
+    },
+    {
+      "path": "games/skibidi-shooter/images/bg_timer-sheet0.webp",
+      "bytes": 42,
+      "sha": "9f638681114bbd6f466ab991c0aedc81f646ddb0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/black-sheet0.webp",
+      "bytes": 42,
+      "sha": "9f638681114bbd6f466ab991c0aedc81f646ddb0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/btn_level-sheet0.webp",
+      "bytes": 37698,
+      "sha": "79b631ea798315a57126db3012bff26fcef9abec"
+    },
+    {
+      "path": "games/skibidi-shooter/images/effect_movie-sheet0.webp",
+      "bytes": 42,
+      "sha": "9f638681114bbd6f466ab991c0aedc81f646ddb0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/effect_movie2-sheet0.webp",
+      "bytes": 42,
+      "sha": "9f638681114bbd6f466ab991c0aedc81f646ddb0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/f2-sheet0.webp",
+      "bytes": 726,
+      "sha": "fb677f0a33d302abb77dfef3acccca16a4105a85"
+    },
+    {
+      "path": "games/skibidi-shooter/images/f22-sheet0.webp",
+      "bytes": 166,
+      "sha": "67f8d83a0a1071333fc99dd196091d4fc77de257"
+    },
+    {
+      "path": "games/skibidi-shooter/images/f23-sheet0.webp",
+      "bytes": 166,
+      "sha": "67f8d83a0a1071333fc99dd196091d4fc77de257"
+    },
+    {
+      "path": "games/skibidi-shooter/images/f24-sheet0.webp",
+      "bytes": 156,
+      "sha": "abae477cba4fa6175dd2347efa25e257b8364fae"
+    },
+    {
+      "path": "games/skibidi-shooter/images/f3-sheet0.webp",
+      "bytes": 726,
+      "sha": "fb677f0a33d302abb77dfef3acccca16a4105a85"
+    },
+    {
+      "path": "games/skibidi-shooter/images/floor_a-sheet0.webp",
+      "bytes": 182,
+      "sha": "6bac8afb68ae0fc9235df59ccc4c7d57aa6177b0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/floor_a2-sheet0.webp",
+      "bytes": 130,
+      "sha": "dda12130d02ee11898b57241734fb850fd013de7"
+    },
+    {
+      "path": "games/skibidi-shooter/images/floor_a3-sheet0.webp",
+      "bytes": 1278,
+      "sha": "d7e154602a471666de20005ba3feae7345e36d31"
+    },
+    {
+      "path": "games/skibidi-shooter/images/g7-sheet0.webp",
+      "bytes": 176,
+      "sha": "ec9e58e74ee16ce8d7005259af0f385beffd9315"
+    },
+    {
+      "path": "games/skibidi-shooter/images/grass-sheet0.webp",
+      "bytes": 16400,
+      "sha": "3d3f6aa5a9283ed9a38e38c972eb6a16be82c068"
+    },
+    {
+      "path": "games/skibidi-shooter/images/paused_bg-sheet0.webp",
+      "bytes": 42,
+      "sha": "9f638681114bbd6f466ab991c0aedc81f646ddb0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/retry_bg-sheet0.webp",
+      "bytes": 346,
+      "sha": "0968e7648e25cb29b501c2924b75c7ff8ba42966"
+    },
+    {
+      "path": "games/skibidi-shooter/images/retry_ui_bg-sheet0.webp",
+      "bytes": 64,
+      "sha": "f3fc30cf454f8f6cddacda48d94e7f38eb34aea9"
+    },
+    {
+      "path": "games/skibidi-shooter/images/roof_a-sheet0.webp",
+      "bytes": 86,
+      "sha": "41c2d0783a55688a28e39cfbbdc4a4d46d42d1c7"
+    },
+    {
+      "path": "games/skibidi-shooter/images/selected-sheet0.webp",
+      "bytes": 290,
+      "sha": "2ed1cabc39d1d79a7d4b3f12c373cb4b4bc1b0e6"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet0.webp",
+      "bytes": 74106,
+      "sha": "2cdaaaf6c865039d8dd6801f4648253cb6108de7"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet1.webp",
+      "bytes": 76834,
+      "sha": "00fd9f6a831e16f4ca56db529dd1764a85aa7f30"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet2.webp",
+      "bytes": 8030,
+      "sha": "06b3ef03814d7f1c6851ca41cc135d82a97d9929"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet3.webp",
+      "bytes": 37224,
+      "sha": "2278c9bd3e612d665f297dbf39a789e1908a86de"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet4.webp",
+      "bytes": 23820,
+      "sha": "75fd2a03893b4f3f1b471d125e478238516c36e7"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet5.webp",
+      "bytes": 30330,
+      "sha": "37eb70223249a514415226c658dd8c884cb53b94"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet6.webp",
+      "bytes": 3232,
+      "sha": "e0f9754f0629a8e48f8bf78fa87fe6793f4fbc3f"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-0-sheet7.webp",
+      "bytes": 148,
+      "sha": "35a4f3fcd11ae613670f240dd13e540a1e40e266"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-1-sheet1.webp",
+      "bytes": 2168,
+      "sha": "6f3771ebe39c543a0ae96faa66ace91a250d320c"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-1-sheet2.webp",
+      "bytes": 322,
+      "sha": "66ae4dbee533406bec40a16b72fefe2b51feadcf"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet0.webp",
+      "bytes": 21174,
+      "sha": "006c39201fcc36c23c570b8c9ea7ccb5ad1a990c"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet1.webp",
+      "bytes": 2336,
+      "sha": "7f2fb05c88ebc35cbf9d492e638cd5df47432ac7"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet2.webp",
+      "bytes": 6680,
+      "sha": "24915cf875a6483664f10a6ba1ad90f467046c3c"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet3.webp",
+      "bytes": 2172,
+      "sha": "36836a7ccb4e1d6cb2f32b07cd952bce7df00d0a"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet4.webp",
+      "bytes": 1004,
+      "sha": "17c7bf0a862fcc16d75d8b37d9b7d8183d60843b"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shared-2-sheet5.webp",
+      "bytes": 170,
+      "sha": "0dc9947117a829a859bcece911b8acca103aabd9"
+    },
+    {
+      "path": "games/skibidi-shooter/images/shink_map-sheet0.webp",
+      "bytes": 110,
+      "sha": "e9428247eed928492eb10ae193931dff82536fbb"
+    },
+    {
+      "path": "games/skibidi-shooter/images/side_2-sheet0.webp",
+      "bytes": 198,
+      "sha": "a85cf6faf0e279f0179d972cad4c866516d509a0"
+    },
+    {
+      "path": "games/skibidi-shooter/images/tree_tile-sheet0.webp",
+      "bytes": 54096,
+      "sha": "709040afa8ccdff9ce198685526c704484ea4938"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_a_1-sheet0.webp",
+      "bytes": 92,
+      "sha": "4af9bb315ef1420224952139ba328a1ff5b693f3"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_a_2-sheet0.webp",
+      "bytes": 86,
+      "sha": "aaa92e40d0156452bb6c58029387a808eb6bdc6c"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_c_1-sheet0.webp",
+      "bytes": 102,
+      "sha": "439738730b3927977b0411e664c5fe5580d32468"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_c_2-sheet0.webp",
+      "bytes": 94,
+      "sha": "2bf036aa5de62c2161af3240ac71f080ea337068"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_c_3-sheet0.webp",
+      "bytes": 100,
+      "sha": "cff3fba055e02f05446b9cc204d064f3ca1b868a"
+    },
+    {
+      "path": "games/skibidi-shooter/images/wall_c_4-sheet0.webp",
+      "bytes": 132,
+      "sha": "c8fb867d207d8992a8171f77475c94873d75fbbb"
+    },
+    {
+      "path": "games/skibidi-shooter/images/weap_recoil-sheet0.webp",
+      "bytes": 44,
+      "sha": "829e5ec2af320450b48b6d796d33e4b3dc862c47"
+    },
+    {
+      "path": "games/skibidi-shooter/images/weap_reload-sheet0.webp",
+      "bytes": 44,
+      "sha": "829e5ec2af320450b48b6d796d33e4b3dc862c47"
+    },
+    {
+      "path": "games/skibidi-shooter/images/weap_strength-sheet0.webp",
+      "bytes": 44,
+      "sha": "829e5ec2af320450b48b6d796d33e4b3dc862c47"
+    },
+    {
+      "path": "games/skibidi-shooter/images/weap_strength2-sheet0.webp",
+      "bytes": 44,
+      "sha": "d8d3edfe871c55941c6216ca6548c351620e9060"
+    },
+    {
+      "path": "games/skibidi-shooter/images/win__ui_bg-sheet0.webp",
+      "bytes": 64,
+      "sha": "f3fc30cf454f8f6cddacda48d94e7f38eb34aea9"
+    },
+    {
+      "path": "games/slowroads/static/media/achievement.97104f4a.mp3",
+      "bytes": 39600,
+      "sha": "69f3aafd35dfd0e2ffc31beec968c56a10c50604"
+    },
+    {
+      "path": "games/slowroads/static/media/ambiance_spring.791a03fe.mp3",
+      "bytes": 602752,
+      "sha": "5e1a1055a7a3ac074de30527b5b6b83eeba90b6b"
+    },
+    {
+      "path": "games/slowroads/static/media/anslo_ico.77ddc9f9.svg",
+      "bytes": 894,
+      "sha": "9e73b86129c5bf80d4faa30befe826ab05b811ea"
+    },
+    {
+      "path": "games/slowroads/static/media/auto_off.5f03ab8c.mp3",
+      "bytes": 23156,
+      "sha": "a1f2442a8c77e6cf7b168ef94186c9fb4333a420"
+    },
+    {
+      "path": "games/slowroads/static/media/auto_on.b61cfb94.mp3",
+      "bytes": 23757,
+      "sha": "9b90eaed22de23003a610c311aef793ec15d9c95"
+    },
+    {
+      "path": "games/slowroads/static/media/clouds_autumn_sunset.97e16563.webp",
+      "bytes": 174908,
+      "sha": "8e6264298abe683962651dcbe672121366e380ba"
+    },
+    {
+      "path": "games/slowroads/static/media/cycle_timer.e67c5684.svg",
+      "bytes": 1456,
+      "sha": "0d04b4cfa1a91bea1e411704822f88f4b2f07881"
+    },
+    {
+      "path": "games/slowroads/static/media/dashboard.fee32a07.obj",
+      "bytes": 8289,
+      "sha": "39a49808a5c91d468e16f7504125fa6f70b9206f"
+    },
+    {
+      "path": "games/slowroads/static/media/foliage_bush_spring.53436f47.webp",
+      "bytes": 117508,
+      "sha": "c2f0a4ebb3db361a8121f2318b469c9ab7112863"
+    },
+    {
+      "path": "games/slowroads/static/media/foliage_grass_spring.2de5b784.webp",
+      "bytes": 62848,
+      "sha": "be696a7c15b93e8cace01d2a786a394c667e6a20"
+    },
+    {
+      "path": "games/slowroads/static/media/grass_spring_01.768b870f.webp",
+      "bytes": 90652,
+      "sha": "0fa2e2daf818eb7feb28c19c42351449fe93dd3b"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_01.377ae224.mp3",
+      "bytes": 17105,
+      "sha": "376902339ef930c9a972dc23e6f5be6ba5953072"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_01_int.5eb83eb2.mp3",
+      "bytes": 17105,
+      "sha": "3f981ce13baa4c19298178e95b09322c8e8b36c7"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_02.6113c161.mp3",
+      "bytes": 19607,
+      "sha": "7c84328cffbfb7f868e7afdf70bf5693c8515427"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_02_int.f90043d1.mp3",
+      "bytes": 19607,
+      "sha": "cd8651feb298f26f331cb927081a5e3b9a6b0dab"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_03.44417d70.mp3",
+      "bytes": 13098,
+      "sha": "358e496f86cd844551f34603264f9d819605acd0"
+    },
+    {
+      "path": "games/slowroads/static/media/hit_03_int.b6faf4a8.mp3",
+      "bytes": 13098,
+      "sha": "7859140b25c3d08f18e6aefa6c54d22b28363199"
+    },
+    {
+      "path": "games/slowroads/static/media/loc_hills_lines.39f0c4cc.png",
+      "bytes": 11387,
+      "sha": "21dd6a6c71a2d6847dfc1564274a5346999e8b2b"
+    },
+    {
+      "path": "games/slowroads/static/media/loc_offworld.5e298b5e.png",
+      "bytes": 11193,
+      "sha": "ab7f6d8158857debb0af7b615b5e39643a2e7806"
+    },
+    {
+      "path": "games/slowroads/static/media/roadster-07-int.9a99909d.obj",
+      "bytes": 58264,
+      "sha": "a50686c4fa50f91ff059703e7d730ce2cfd8cc63"
+    },
+    {
+      "path": "games/slowroads/static/media/roadster-07b_map.9b87de0b.jpg",
+      "bytes": 115597,
+      "sha": "79f2106bbf5f45799681b15db96e0676281c095b"
+    },
+    {
+      "path": "games/slowroads/static/media/roadster_wheel_02.bbc40837.obj",
+      "bytes": 30827,
+      "sha": "518696133be9204c45e2b94454b6de04ad20d8d6"
+    },
+    {
+      "path": "games/slowroads/static/media/rolling_06.ca3a3b85.mp3",
+      "bytes": 134235,
+      "sha": "fd6745f13836bccaffe79e5aed8414c2c7d637a2"
+    },
+    {
+      "path": "games/slowroads/static/media/rolling_06_int.d04bedc2.mp3",
+      "bytes": 136650,
+      "sha": "f693842c602a015977fd3a54968eb4cd9ca33230"
+    },
+    {
+      "path": "games/slowroads/static/media/rolling_offroad_04.2c2c84b8.mp3",
+      "bytes": 97301,
+      "sha": "51b12c595e381c9b679d04238e4ec6876b925f28"
+    },
+    {
+      "path": "games/slowroads/static/media/rolling_offroad_04_int.83dac2e0.mp3",
+      "bytes": 97301,
+      "sha": "416caeeb23c657f0613fad8ed9fd68d9a55ff94d"
+    },
+    {
+      "path": "games/slowroads/static/media/s_autumn.76993205.svg",
+      "bytes": 1130,
+      "sha": "a426bd249a730dcf2ec7e723a9ec77442d62470e"
+    },
+    {
+      "path": "games/slowroads/static/media/s_spring.9771ab1e.svg",
+      "bytes": 1102,
+      "sha": "d4304d18d666524729703a01e6c8a857fb3018e7"
+    },
+    {
+      "path": "games/slowroads/static/media/s_summer.eea0686a.svg",
+      "bytes": 1425,
+      "sha": "2e64754069db223be81e8ccb1034a374c5916b77"
+    },
+    {
+      "path": "games/slowroads/static/media/s_winter.a14698ea.svg",
+      "bytes": 1079,
+      "sha": "4a40b931009bbbcde01e89f15c4c6d4796adbc38"
+    },
+    {
+      "path": "games/slowroads/static/media/splash-logo-placeholder-7b.2d60164d.png",
+      "bytes": 71320,
+      "sha": "c4888429ec0f57f892b0782161222347acd62cb4"
+    },
+    {
+      "path": "games/slowroads/static/media/steering_wheel.9e78c67a.obj",
+      "bytes": 54993,
+      "sha": "e3a3781640ca88a2f6b29c081904b36f38b32c84"
+    },
+    {
+      "path": "games/slowroads/static/media/surface_hit.8d170970.wav",
+      "bytes": 41362,
+      "sha": "9ffcc6e18475e69481ba3fde6477223a873899df"
+    },
+    {
+      "path": "games/slowroads/static/media/sus_01.7d5083fe.mp3",
+      "bytes": 48531,
+      "sha": "4feebdbaa299faebd9b90d78c76f3720670cff96"
+    },
+    {
+      "path": "games/slowroads/static/media/topo_square.f6d19013.png",
+      "bytes": 168116,
+      "sha": "371833375bf6c82ff0e4bd88d6591ee1fd094876"
+    },
+    {
+      "path": "games/slowroads/static/media/trees_spring_far_01.e5b43ddb.webp",
+      "bytes": 16660,
+      "sha": "50bbee1f8e1736babf5aaec5b9a0bbcb79c11340"
+    },
+    {
+      "path": "games/slowroads/static/media/trees_spring_far_01b.77e3faf6.webp",
+      "bytes": 13192,
+      "sha": "f7cd9d8dd4f3122d8d3cd8284558a4e4dd4c8769"
+    },
+    {
+      "path": "games/slowroads/static/media/trees_spring_near_01.2740d9e4.webp",
+      "bytes": 123624,
+      "sha": "de393e889b859c1059a456dd2c801afed972bf99"
+    },
+    {
+      "path": "games/slowroads/static/media/trees_spring_near_01b.dc9a1b07.webp",
+      "bytes": 122308,
+      "sha": "9eee0867185a98f6b28da2b0972ce3ae9c3e91c9"
+    },
+    {
+      "path": "games/slowroads/static/media/tyres_01_m.2ec57852.mp3",
+      "bytes": 50301,
+      "sha": "8bdf0746833ef6f8ff304b550ea4bf20b056bf7b"
+    },
+    {
+      "path": "games/slowroads/static/media/tyres_01_m_int.5d27166a.mp3",
+      "bytes": 60754,
+      "sha": "12bdeb4d040bb835992398f84028c4610c891a5a"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_accel_06.9e103abb.mp3",
+      "bytes": 67731,
+      "sha": "4f297bf50ec9202d68b497e4cc471ef0dadea71f"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_bike.af1bd6f4.svg",
+      "bytes": 949,
+      "sha": "80c208b625f637154be793e4d996a5b962d04aae"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_brake_02.4c95eb2a.mp3",
+      "bytes": 42115,
+      "sha": "73782211460b2553ffed5c1097dcfee49091abf9"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_bus.9b1fce50.svg",
+      "bytes": 486,
+      "sha": "4ce235336d036a1480ad24d33bb96e1e1a8bb13b"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_car.9991c48a.svg",
+      "bytes": 496,
+      "sha": "800c22550d18adbd07c9c02ab3e393b71e5d95a4"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_scrape_01.3499a87a.mp3",
+      "bytes": 57168,
+      "sha": "0b19cf65daee83370ee1430492a3e44662a6357b"
+    },
+    {
+      "path": "games/slowroads/static/media/veh_scrape_01_int.2d544904.mp3",
+      "bytes": 97227,
+      "sha": "b410ff74d0c0539c99d63568f5c26452a4fac5fc"
     }
   ],
   "pending": []
