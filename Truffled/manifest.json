@@ -12887,8 +12887,8 @@
     },
     {
       "path": "games/skibidi-shooter/index.html",
-      "bytes": 2158,
-      "sha": "75ee38a5d56f657369b6169278b16fcd7bca23e6"
+      "bytes": 2093,
+      "sha": "825c670870b6be20dcd327250f3390a1f302c07e"
     },
     {
       "path": "games/skibidi-shooter/media/1.webm",
@@ -15489,6 +15489,31 @@
       "path": "games/slowroads/static/media/veh_scrape_01_int.2d544904.mp3",
       "bytes": 97227,
       "sha": "b410ff74d0c0539c99d63568f5c26452a4fac5fc"
+    },
+    {
+      "path": "games/skibidi-shooter/base.glb",
+      "bytes": 23608,
+      "sha": "d0e42226750741b52df36be0f37cbbc490e06c8d"
+    },
+    {
+      "path": "games/skibidi-shooter/head.glb",
+      "bytes": 56140,
+      "sha": "1d8b64dc99f617b3e0ace13b6e6a03218905efb4"
+    },
+    {
+      "path": "games/skibidi-shooter/plant1.glb",
+      "bytes": 85148,
+      "sha": "97f39f78d9ae479a2d3bb7f36a57d6bb9638d29c"
+    },
+    {
+      "path": "games/skibidi-shooter/plant2.glb",
+      "bytes": 92280,
+      "sha": "b144598be47b710631e307501df1f555124093f3"
+    },
+    {
+      "path": "games/skibidi-shooter/win.glb",
+      "bytes": 731984,
+      "sha": "b267659ce522afa0e2da7d00af98fbf0b19f572b"
     }
   ],
   "pending": []
