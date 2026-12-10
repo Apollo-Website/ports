@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; object-src 'none'; form-action 'none'">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Celeste 64</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #030909;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+                        image-rendering: pixelated;
+            image-rendering: crisp-edges;
+
+            outline: none;
+            touch-action: none;
+        }
+    </style>
+
+
+</head>
+<body>
+    <canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('canvas');
+            const oldGetContext = canvas.getContext;
+            canvas.getContext = function(type, attributes) {
+                if (type.includes('webgl')) {
+                    attributes = attributes || {};
+                    attributes.alpha = false;
+                    attributes.antialias = false;
+                }
+                return oldGetContext.call(this, type, attributes);
+            };
+        })();
+    </script>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
