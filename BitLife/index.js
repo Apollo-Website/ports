@@ -3498,6 +3498,8 @@ var MEMFS = {
   }
 };
 
+const isUnityTelemetryPath = path => /^\/persist\/external\/Unity\/[^/]+\/(?:Analytics|Insights)(?:\/|$)/.test(path);
+
 var IDBFS = {
   dbs: new Map,
   indexedDB: () => indexedDB,
@@ -3651,6 +3653,7 @@ var IDBFS = {
     var check = FS.readdir(mount.mountpoint).filter(isRealDir).map(toAbsolute(mount.mountpoint));
     while (check.length) {
       var path = check.pop();
+      if (isUnityTelemetryPath(path)) continue;
       var stat;
       try {
         stat = FS.lstat(path);
@@ -3734,6 +3737,7 @@ var IDBFS = {
     }
   },
   storeLocalEntry: (path, entry, callback) => {
+    if (isUnityTelemetryPath(path)) return callback(null);
     try {
       if (FS.isDir(entry["mode"])) {
         FS.mkdirTree(path, entry["mode"]);
@@ -5257,7 +5261,7 @@ var FS = {
     } else if (!stream.seekable) {
       throw new FS.ErrnoError(ESPIPE);
     }
-    var bytesWritten = stream.stream_ops.write(stream, buffer, offset, length, position, canOwn);
+    var bytesWritten = isUnityTelemetryPath(stream.path) ? length : stream.stream_ops.write(stream, buffer, offset, length, position, canOwn);
     if (!seeking) stream.position += bytesWritten;
     return bytesWritten;
   },
