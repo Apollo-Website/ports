@@ -128,7 +128,7 @@
       canvas.style.height = Math.max(1, Math.floor(ay * s)) + 'px';
     }
     cssW = canvas.clientWidth; cssH = canvas.clientHeight;
-    var scale = Math.min(1, 720 / Math.max(cssH, 1));
+    var scale = window.devicePixelRatio || 1;
     pxW = Math.max(1, Math.round(cssW * scale)); pxH = Math.max(1, Math.round(cssH * scale));
     try {
       if (canvas.width !== pxW) canvas.width = pxW;
@@ -153,10 +153,26 @@
     var x = Math.round((e.clientX - rect.left) * sx), y = Math.round((e.clientY - rect.top) * sy);
     try { if (typeof Module !== 'undefined' && Module._arecomp_input_pointer) Module._arecomp_input_pointer(action, x, y, id | 0); } catch (err) {}
   }
-  var downId = -1;
+  var downId = -1, pointerFrame = 0, pointerMove;
   canvas.addEventListener('pointerdown', function (e) { canvas.focus(); downId = e.pointerId; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} sendPointer(0, e, e.pointerId); e.preventDefault(); });
-  canvas.addEventListener('pointermove', function (e) { if (e.pointerId === downId || e.pressure > 0 || e.buttons) sendPointer(3, e, e.pointerId); });
-  function up(e) { if (e.pointerId === downId) downId = -1; sendPointer(1, e, e.pointerId); }
+  function flushPointerMove() {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    if (!pointerMove) return;
+    sendPointer(3, pointerMove, pointerMove.pointerId);
+    pointerMove = null;
+  }
+  canvas.addEventListener('pointermove', function (event) {
+    if (event.pointerId !== downId) return;
+    pointerMove = event;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(flushPointerMove);
+  });
+  function up(event) {
+    if (event.pointerId !== downId) return;
+    flushPointerMove();
+    downId = -1;
+    sendPointer(1, event, event.pointerId);
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('keydown', function (e) { try { if (typeof Module !== 'undefined' && Module._arecomp_input_key) Module._arecomp_input_key(1, e.keyCode); } catch (x) {} });
@@ -899,7 +915,9 @@
   var Module = {
     canvas,
     print: message => console.debug(message),
-    printErr: message => console.warn(message),
+    printErr: message => {
+      if (!/^\[(?:input|java|jni)\]/.test(message)) console.warn(message);
+    },
     onAbort: crash,
     onRuntimeInitialized() {
       fitCanvas();
