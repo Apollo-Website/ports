@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<game id="8412" title="wmw_spl_act_wheresmywater" active="true">
+	<id>8412</id>
+	<gameId>wmw_spl_act_wheresmywater</gameId>
+	<displayName>wmw_spl_act_wheresmywater</displayName>
+		
+	<gameScreenSize>750x500</gameScreenSize>	<!-- 580x410 or 750x500 or widthxheight-->
+	<width>750</width>
+	<height>500</height>
+	<assetPath></assetPath>
+	<swfUrl>wmw_spl_act_wheresmywater_750x500</swfUrl>		
+	<genre>spl</genre>
+	
+	
+	<relatedGamesPlaylist>
+		<!--  -->					<!-- local -->
+					<!-- live  -->
+	</relatedGamesPlaylist>
+	
+	
+	
+	
+	
+	
+	
+		
+		
+		
+				
+	
+	
+	<actionScriptVersion>3</actionScriptVersion>
+	<sendsMetagameMsgs>true</sendsMetagameMsgs>
+	<!-- <minigameAPISwf>MinigameAPI.swf</minigameAPISwf> -->
+	<minigameAPISwf>MinigameAPI_2_2_DEV_ONLY_DO_NOT_PUBLISH.swf</minigameAPISwf>
+</game>
