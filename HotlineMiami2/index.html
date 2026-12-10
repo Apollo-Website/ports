@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-game="hotline-miami-2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; frame-src 'none'; object-src 'none'; form-action 'none'">
+  <title>Hotline Miami 2</title>
+  <style>
+    html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden}
+    body{display:grid;place-items:center}
+    canvas{display:block;width:min(100vw,calc(100dvh * 16 / 9));height:min(100dvh,calc(100vw * 9 / 16));image-rendering:pixelated;outline:0}
+    #port-error{position:absolute;inset:auto 1rem 1rem;margin:0;padding:.75rem;color:white;background:#201920;font:1rem system-ui;text-align:center}
+  </style>
+  <script src="payload-loader.js"></script>
+  <script src="app.js"></script>
+</head>
+<body>
+  <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Hotline Miami 2"></canvas>
+  <p id="port-error" role="alert" hidden></p>
+  <script>
+    const canvas = document.getElementById('canvas');
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    canvas.addEventListener('click', () => canvas.focus());
+    const fail = reason => window.apolloPort.fail(reason?.message || reason);
+    addEventListener('error', event => fail(event.error || event.message));
+    addEventListener('unhandledrejection', event => fail(event.reason));
+
+    async function start() {
+      if (typeof WebAssembly.Suspending !== 'function') throw new Error('This game needs a browser with WebAssembly JSPI support, such as Chrome or Edge 137 or newer.');
+      const app = await createPEModule({
+        canvas,
+        print: console.log,
+        printErr: console.warn,
+        preRun: [module => { module.ENV.PEWASM_DESKTOP = '1280x720'; }],
+        onAbort: fail
+      });
+      window.game = app;
+      const { FS } = app;
+      for (const folder of ['/documents', '/appdata', '/localappdata']) {
+        FS.mkdirTree(folder);
+        FS.mount(FS.filesystems.IDBFS, {}, folder);
+      }
+      await new Promise((resolve, reject) => FS.syncfs(true, error => error ? reject(error) : resolve()));
+      let saving = false;
+      const save = () => {
+        if (saving) return;
+        saving = true;
+        FS.syncfs(false, error => {
+          saving = false;
+          if (error) console.error(error);
+        });
+      };
+      const saveTimer = setInterval(save, 3000);
+      addEventListener('pagehide', save);
+      const wait = () => {
+        if (app.peMesaPresents > 0) {
+          window.apolloPort.ready();
+          canvas.focus();
+        } else requestAnimationFrame(wait);
+      };
+      requestAnimationFrame(wait);
+      try {
+        await app.ccall('pe_run', 'number', [], [], { async: true });
+      } finally {
+        clearInterval(saveTimer);
+        save();
+      }
+    }
+    start().catch(fail);
+  </script>
+</body>
+</html>

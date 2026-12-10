@@ -1,0 +1,252 @@
+{
+  "app.data": {
+    "bytes": 729762593,
+    "parts": [
+      {
+        "path": "payloads/app.data.gz.part001",
+        "bytes": 19500000,
+        "sha256": "1c3095ce30387e342b8ec5e632c6e5e8d89c8298112821153424644a8f29496e"
+      },
+      {
+        "path": "payloads/app.data.gz.part002",
+        "bytes": 19500000,
+        "sha256": "78e98b6ef0eae79fcdb31c7aebb3ed785ea832ecfddd5cfccfefdf6dc843c6aa"
+      },
+      {
+        "path": "payloads/app.data.gz.part003",
+        "bytes": 19500000,
+        "sha256": "cb361478369fd6769a662b2fd5d381f7a362dcd5d283e5891d481480614cb430"
+      },
+      {
+        "path": "payloads/app.data.gz.part004",
+        "bytes": 19500000,
+        "sha256": "90b41b0c31c98b9830645d5c23d28789eab9f4b6aa471ea88a7e8c4dbe3e6502"
+      },
+      {
+        "path": "payloads/app.data.gz.part005",
+        "bytes": 19500000,
+        "sha256": "4d735670ccaab25824ee0a0cde4c1dc20eb34bda633554817085434570f30a97"
+      },
+      {
+        "path": "payloads/app.data.gz.part006",
+        "bytes": 19500000,
+        "sha256": "7ded0cf6465b317d5a1b9cf94f09713e9d03f83a72b0c16e32fbfecf6376cf17"
+      },
+      {
+        "path": "payloads/app.data.gz.part007",
+        "bytes": 19500000,
+        "sha256": "4630af2fec17221b42e21dd237a06606c24d4697cf3460e6f9c50239215cbb9c"
+      },
+      {
+        "path": "payloads/app.data.gz.part008",
+        "bytes": 19500000,
+        "sha256": "787abae6ea0ee8c36922114c8d804ceea827307e43b2f1bb70689c9b58c625f7"
+      },
+      {
+        "path": "payloads/app.data.gz.part009",
+        "bytes": 19500000,
+        "sha256": "a9cbff5a912e03905a49ec1b9db24acb1819dd82cf441a658ab3569e786ece83"
+      },
+      {
+        "path": "payloads/app.data.gz.part010",
+        "bytes": 19500000,
+        "sha256": "ef65911c2fec8302e8aa18934bab1d5f12cef19d92964b46ecd3e570dca1c2db"
+      },
+      {
+        "path": "payloads/app.data.gz.part011",
+        "bytes": 19500000,
+        "sha256": "f835126e506ca0c1560dee3e30966b3eadf565f30034c06c1ed50db636d85d14"
+      },
+      {
+        "path": "payloads/app.data.gz.part012",
+        "bytes": 19500000,
+        "sha256": "2496159fbccfa33c3c4f8299018627db38bdff563d5e7765d4928ddf1f3dc114"
+      },
+      {
+        "path": "payloads/app.data.gz.part013",
+        "bytes": 19500000,
+        "sha256": "e92c6a789e2f0c7221a0cdd16087cbe9a7c8411d0017b7a65db5394ec1ac5523"
+      },
+      {
+        "path": "payloads/app.data.gz.part014",
+        "bytes": 19500000,
+        "sha256": "86bb1fd61d5c9914ddb654608755539ffe162555a6167e60f32ee88febb1300e"
+      },
+      {
+        "path": "payloads/app.data.gz.part015",
+        "bytes": 19500000,
+        "sha256": "0dfdf80016ddda2063336bbcf835db7c7823a27ea5ce43ebc6664262ba5bae28"
+      },
+      {
+        "path": "payloads/app.data.gz.part016",
+        "bytes": 19500000,
+        "sha256": "5312499acb6676c0036eae94e29f2ee74e2af595a8d2a4ff920263bd15870bd2"
+      },
+      {
+        "path": "payloads/app.data.gz.part017",
+        "bytes": 19500000,
+        "sha256": "1f0060b939f0f3784b9a4effdae6fdd49bbb984a55f80f7e3a4c4469bec01960"
+      },
+      {
+        "path": "payloads/app.data.gz.part018",
+        "bytes": 19500000,
+        "sha256": "184780dba430a2ced7b5c51bd1fe3cebeba68ffca6d35a2f25b0ab52a592f0e1"
+      },
+      {
+        "path": "payloads/app.data.gz.part019",
+        "bytes": 19500000,
+        "sha256": "a768c3bd82d6887bcf8a7a421fa1d6a37455fa85747dca41232d835a4786ed75"
+      },
+      {
+        "path": "payloads/app.data.gz.part020",
+        "bytes": 19500000,
+        "sha256": "d744a8750488bbcf9b5ebea027de10ef1f616569f3bd57bb9cb7858a4fd0c431"
+      },
+      {
+        "path": "payloads/app.data.gz.part021",
+        "bytes": 19500000,
+        "sha256": "103d16504b2bcfe8f9d47d781efc1ea804c290cf10a27ce06e1774db97a66fc8"
+      },
+      {
+        "path": "payloads/app.data.gz.part022",
+        "bytes": 19500000,
+        "sha256": "607051e9d4d9f45f50bcdbff67a909e48d57cc97de3c12c54c60ae0493414c83"
+      },
+      {
+        "path": "payloads/app.data.gz.part023",
+        "bytes": 19500000,
+        "sha256": "6ccf6690ef25e2b587275acf2c959b53af987f365db555ba3a92fd59205cda4d"
+      },
+      {
+        "path": "payloads/app.data.gz.part024",
+        "bytes": 19500000,
+        "sha256": "f2f44630689b41da4ad2379351384bcbf10918ef92804555a2cc0a283e0e22ec"
+      },
+      {
+        "path": "payloads/app.data.gz.part025",
+        "bytes": 19500000,
+        "sha256": "bc00df292f495df91365b1b9f5bebc1e688e612ee893c407433b9a6891118e93"
+      },
+      {
+        "path": "payloads/app.data.gz.part026",
+        "bytes": 19500000,
+        "sha256": "9e6ce6001da672d501efe5179551e968acc672524cfa5d54f4aa1415c1dccce8"
+      },
+      {
+        "path": "payloads/app.data.gz.part027",
+        "bytes": 19500000,
+        "sha256": "030ef1fcca0431a6c57a399fbc62aad5e236a4ca08b7fbadca9fa41124b60c93"
+      },
+      {
+        "path": "payloads/app.data.gz.part028",
+        "bytes": 19500000,
+        "sha256": "b67725375743ea27586940cafeccd26ba0c273434515a9c510e379334fbf4530"
+      },
+      {
+        "path": "payloads/app.data.gz.part029",
+        "bytes": 19500000,
+        "sha256": "b060393db9bc76a90da9ead4ec86b0a25e6c36d5a523ef617f8d9dc4b4fac257"
+      },
+      {
+        "path": "payloads/app.data.gz.part030",
+        "bytes": 19500000,
+        "sha256": "3182d82b01301d4f477b54c8851f3980ca75d15ca26afac6fdcd6b5fee0c3068"
+      },
+      {
+        "path": "payloads/app.data.gz.part031",
+        "bytes": 19500000,
+        "sha256": "9e42e3d481435951e67c7d1eff2cd58d1a4a021b03a7012d642d33ee6f96d23c"
+      },
+      {
+        "path": "payloads/app.data.gz.part032",
+        "bytes": 14031189,
+        "sha256": "afa78f010d1df630301f3d9a8ad8a5c4b43e2582e9dc07801918d4b3c7d1d538"
+      }
+    ]
+  },
+  "app.wasm": {
+    "bytes": 1024924684,
+    "parts": [
+      {
+        "path": "payloads/app.wasm.gz.part001",
+        "bytes": 19500000,
+        "sha256": "9d9603064df1946507bfc8585e3e9f613cbf6c0cc8a70fb3e6d638c0ff7c24c6"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part002",
+        "bytes": 19500000,
+        "sha256": "4aaefdf0561a1fbf6bf3460265cd3302302d6c7b9207f0f1f0c779271d0229b2"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part003",
+        "bytes": 19500000,
+        "sha256": "78062edcfac3fcb6f162578c405678dee8850bca274d4f166e9b22244f839953"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part004",
+        "bytes": 19500000,
+        "sha256": "0c3fbb7235f8479e9ac5d41b6e8cc2164e1d92fc2ec0f9a3f6d9f0ecd38be5d4"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part005",
+        "bytes": 19500000,
+        "sha256": "c3bac22df22d2a22133f7ea7aa8fe6dff53c492931a501ba7329a6a433219bad"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part006",
+        "bytes": 19500000,
+        "sha256": "fc7b65cffa13fd5d478df2d1150a141040cd78909eab23976549375eb782c9c4"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part007",
+        "bytes": 19500000,
+        "sha256": "3e7f2f032e849adb8ffadb50b11df8e3e228ce207c43208d881c7506b7d663c7"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part008",
+        "bytes": 19500000,
+        "sha256": "da987bed8b043866ef60204c861390c93978c6f899aeb77c087936746d7083a9"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part009",
+        "bytes": 19500000,
+        "sha256": "fd58001e59a57fc3722f658853c7d47a5db9601ca652bf9edf184e404f8ecd6c"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part010",
+        "bytes": 19500000,
+        "sha256": "cde51445ac8dbd5b6018cbf10548f35456903770f29dce1073d3def1194d607e"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part011",
+        "bytes": 19500000,
+        "sha256": "241a7e3cbf3c65f4b0440154e124388cea1e448a502bbb08b73e8d99d62165fe"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part012",
+        "bytes": 19500000,
+        "sha256": "2a96ea7a0a76aa64884aecb1647b99bf546766756256da41bfa4cc2bf5d05987"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part013",
+        "bytes": 19500000,
+        "sha256": "5a3d5918f60c0869f5cf90d8506856e467e5947dbe795724169f37ae5f0695b4"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part014",
+        "bytes": 19500000,
+        "sha256": "5a8b1d43cefb0b7dff5b6f980e9581b9827bf465bcd9b11a2b38d2095a8dce9e"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part015",
+        "bytes": 19500000,
+        "sha256": "1ad8afb6103402b20556666ccc65b81b105193a7c113b770f2af05f3baaa40e1"
+      },
+      {
+        "path": "payloads/app.wasm.gz.part016",
+        "bytes": 2195388,
+        "sha256": "e174a0a36502b6a3f98192b1cf967abd70c783aeda0c5917177434df7c7f85cd"
+      }
+    ]
+  }
+}
