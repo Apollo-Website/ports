@@ -247,6 +247,14 @@
       p.sources = [];
       p.next = 0;
     }
+    function copySamples(samples, channels, gain) {
+      for (var channel = 0; channel < channels.length; channel++) {
+        var destination = channels[channel];
+        for (var frame = 0, sample = channel; frame < destination.length; frame++, sample += channels.length) {
+          destination[frame] = samples[sample] * gain;
+        }
+      }
+    }
     return {
       resume: resume,
       mute(value) {
@@ -270,11 +278,9 @@
         var out = [], k, i, n = frames * ch;
         for (k = 0; k < ch; k++) out.push(buf.getChannelData(k));
         if (isf && (ptr & 3) === 0) {
-          var f = new Float32Array(heap.buffer, ptr, n);
-          for (i = 0; i < n; i++) out[i % ch][(i / ch) | 0] = f[i];
+          copySamples(new Float32Array(heap.buffer, ptr, n), out, 1);
         } else if (!isf && bits === 16 && (ptr & 1) === 0) {
-          var s = new Int16Array(heap.buffer, ptr, n);
-          for (i = 0; i < n; i++) out[i % ch][(i / ch) | 0] = s[i] / 32768;
+          copySamples(new Int16Array(heap.buffer, ptr, n), out, 1 / 32768);
         } else {
           var bps = isf ? 4 : (bits >> 3);
           if (bps < 1 || bps > 4) bps = 2;
@@ -335,7 +341,10 @@
   window.arecompAudio = arecompAudio;
   window.__APOLLO_SET_AUDIO_MUTE__ = arecompAudio.mute;
   var _audStatAt = 0;
+  var audioMenu = document.getElementById('modmenu');
+  var audioDetails = document.getElementById('mm-adv');
   function arecompAudioStatus() {
+    if (audioMenu.hidden || !audioDetails.open) return;
     var el = document.getElementById('mm-audio');
     if (!el) return;
     var now = Date.now(); if (now - _audStatAt < 500) return; _audStatAt = now;

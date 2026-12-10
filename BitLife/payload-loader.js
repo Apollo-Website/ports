@@ -21,6 +21,7 @@
   let manifest;
   let downloaded = 0;
   let total = 0;
+  const downloadedParts = new Set();
 
   function loadManifest() {
     manifest ??= fetchAsset(new URL('payloads.json', base)).then(async response => {
@@ -38,17 +39,22 @@
     return manifest;
   }
 
-  async function readPart(part) {
+  async function readPart(part, signal) {
     for (let attempt = 0; attempt < 3; attempt++) {
+      signal.throwIfAborted();
       try {
-        const response = await fetchAsset(new URL(part.path, base), { signal: AbortSignal.timeout(60_000), cache: attempt ? 'reload' : 'default' });
+        const timeout = AbortSignal.timeout(60_000);
+        const response = await fetchAsset(new URL(part.path, base), { signal: AbortSignal.any([signal, timeout]), cache: attempt ? 'reload' : 'default' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const bytes = await response.arrayBuffer();
         if (bytes.byteLength !== part.bytes) throw new Error('Incomplete download');
         const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
         if (Array.from(hash, byte => byte.toString(16).padStart(2, '0')).join('') !== part.sha256) throw new Error('Invalid checksum');
-        downloaded += bytes.byteLength;
-        report('player:port-progress', { percent: 100 * downloaded / total });
+        if (!downloadedParts.has(part.path)) {
+          downloadedParts.add(part.path);
+          downloaded += bytes.byteLength;
+          report('player:port-progress', { percent: 100 * downloaded / total });
+        }
         return new Uint8Array(bytes);
       } catch (error) {
         if (attempt === 2) throw new Error('Could not download ' + part.path.split('/').pop() + ': ' + error.message);
@@ -56,16 +62,31 @@
     }
   }
 
-  function streamPayload({ bytes: size, parts }) {
+  function streamPayload({ bytes: size, parts }, requestSignal) {
     let cursor = 0;
     let count = 0;
+    let nextPart;
+    const transfer = new AbortController();
+    const signal = requestSignal ? AbortSignal.any([transfer.signal, requestSignal]) : transfer.signal;
+    const readNext = () => readPart(parts[cursor++], signal).then(bytes => ({ bytes }), error => ({ error }));
     const input = new ReadableStream({
       async pull(controller) {
-        if (cursor === parts.length) {
+        if (!nextPart && cursor === parts.length) {
           controller.close();
           return;
         }
-        controller.enqueue(await readPart(parts[cursor++]));
+        const part = nextPart || readNext();
+        nextPart = cursor < parts.length ? readNext() : undefined;
+        const { bytes, error } = await part;
+        signal.throwIfAborted();
+        if (error) {
+          transfer.abort(error);
+          throw error;
+        }
+        controller.enqueue(bytes);
+      },
+      cancel(reason) {
+        transfer.abort(reason);
       }
     });
     return input.pipeThrough(new DecompressionStream('gzip')).pipeThrough(new TransformStream({
@@ -87,7 +108,8 @@
     try {
       const payload = (await loadManifest())[name];
       if (!payload) throw new Error('Missing game asset: ' + name);
-      return new Response(streamPayload(payload), {
+      const signal = options?.signal || (input instanceof Request ? input.signal : undefined);
+      return new Response(streamPayload(payload, signal), {
         headers: { 'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream', 'Content-Length': String(payload.bytes) }
       });
     } catch (error) {
