@@ -10674,7 +10674,7 @@ var ASM_CONSTS = {
       });
     };
     var soon = function(p) {
-      if (typeof p !== "string" || p.indexOf("/persist/") !== 0 || p.indexOf("/persist/cache/") === 0) return;
+      if (typeof p !== "string" || p.indexOf("/persist/") !== 0 || p.indexOf("/persist/cache/") === 0 || isUnityTelemetryPath(p)) return;
       if (busy) again = true;
       dirty[p] = 1;
       if (!flushT) flushT = setTimeout(flush, 20);

@@ -112,7 +112,7 @@
 <script>
   var canvas = document.getElementById('canvas');
   function addLog(message) { console.debug(String(message)); }
-  var cssW = 1, cssH = 1, pxW = 1, pxH = 1;
+  var cssW = 1, cssH = 1, pxW = 1, pxH = 1, sentW = 0, sentH = 0;
   function fitCanvas() {
 
 
@@ -127,11 +127,18 @@
       canvas.style.width = Math.max(1, Math.floor(ax * s)) + 'px';
       canvas.style.height = Math.max(1, Math.floor(ay * s)) + 'px';
     }
-    var r = window.devicePixelRatio || 1;
     cssW = canvas.clientWidth; cssH = canvas.clientHeight;
-    pxW = Math.max(1, Math.round(cssW * r)); pxH = Math.max(1, Math.round(cssH * r));
-    try { canvas.width = pxW; canvas.height = pxH; } catch (e) {}
-    try { if (typeof Module !== 'undefined' && Module._arecomp_resize) Module._arecomp_resize(pxW, pxH); } catch (e) {}
+    var scale = Math.min(1, 720 / Math.max(cssH, 1));
+    pxW = Math.max(1, Math.round(cssW * scale)); pxH = Math.max(1, Math.round(cssH * scale));
+    try {
+      if (canvas.width !== pxW) canvas.width = pxW;
+      if (canvas.height !== pxH) canvas.height = pxH;
+    } catch {}
+    if (typeof Module !== 'undefined' && Module._arecomp_resize && (sentW !== pxW || sentH !== pxH)) {
+      Module._arecomp_resize(pxW, pxH);
+      sentW = pxW;
+      sentH = pxH;
+    }
   }
   fitCanvas();
   window.arecompFit = fitCanvas;
@@ -200,34 +207,42 @@
 
 
   var arecompAudio = (function () {
-    var ctx = null, players = {};
+    var ctx = null, output = null, muted = false, players = {};
     function context() {
       if (ctx) return ctx;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
+      output = ctx.createGain();
+      output.gain.value = muted ? 0 : 1;
+      output.connect(ctx.destination);
       return ctx;
     }
     function resume() { var c = context(); if (c && c.state === 'suspended' && c.resume) c.resume(); }
     function player(id) {
       var p = players[id];
-      if (!p) p = players[id] = { gain: null, next: 0, playing: false, fed: 0, played: 0, sources: [], seq: -1 };
+      if (!p) p = players[id] = { gain: null, volume: 1, next: 0, playing: false, fed: 0, played: 0, sources: [], seq: -1 };
       return p;
     }
     function stopSources(p) {
       for (var i = 0; i < p.sources.length; i++) {
-        try { p.sources[i].onended = null; p.sources[i].stop(); } catch (e) {}
+        try { p.sources[i].onended = null; p.sources[i].stop(); p.sources[i].disconnect(); } catch {}
       }
       p.sources = [];
       p.next = 0;
     }
     return {
       resume: resume,
+      mute(value) {
+        muted = Boolean(value);
+        if (output) output.gain.value = muted ? 0 : 1;
+      },
       feed: function (id, ptr, frames, ch, rate, bits, isf) {
         var c = context();
         if (!c || !frames || !ch || !rate) return 0;
         var p = player(id);
-        if (!p.gain) { p.gain = c.createGain(); p.gain.gain.value = 1; p.gain.connect(c.destination); }
+        if (p.next - c.currentTime > .35) return 0;
+        if (!p.gain) { p.gain = c.createGain(); p.gain.gain.value = p.volume; p.gain.connect(output); }
         if (c.state === 'suspended' && c.resume) c.resume();
 
 
@@ -266,6 +281,7 @@
         p.fed += frames;
         p.sources.push(src);
         src.onended = function () {
+          src.disconnect();
           p.played += frames;
           var ix = p.sources.indexOf(src);
           if (ix >= 0) p.sources.splice(ix, 1);
@@ -290,16 +306,18 @@
       },
       state: function (id, playing, gain, seekMs, seekSeq) {
         var p = player(id);
+        p.volume = gain;
         if (p.gain) p.gain.gain.value = gain;
         if (seekSeq !== p.seq) {
           p.seq = seekSeq; stopSources(p); p.fed = 0; p.played = 0;
         }
-        if (!playing && p.playing) { stopSources(p); p.played = p.fed; }
+        if (!playing && p.sources.length) { stopSources(p); p.played = p.fed; }
         p.playing = !!playing;
       }
     };
   })();
   window.arecompAudio = arecompAudio;
+  window.__APOLLO_SET_AUDIO_MUTE__ = arecompAudio.mute;
   var _audStatAt = 0;
   function arecompAudioStatus() {
     var el = document.getElementById('mm-audio');
