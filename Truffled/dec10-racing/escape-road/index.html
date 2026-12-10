@@ -1,0 +1,20 @@
+<!doctype html><html lang="en" data-game="escape-road"><head><script src="../../apollo-webport.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; object-src 'none'; form-action 'none'"><title>Escape Road</title><style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}body{display:grid;place-items:center}#game{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);outline:none}</style></head><body><canvas id="game" tabindex="0"></canvas><script src="Build/loader.js"></script><script>(function installOfflinePoki() {
+  const noop = () => {};
+  window.PokiSDK = {
+    init: async () => {},
+    setDebug: noop,
+    gameLoadingStart: noop,
+    gameLoadingProgress: noop,
+    gameLoadingFinished: noop,
+    gameplayStart: noop,
+    gameplayStop: noop,
+    customEvent: noop,
+    captureError: noop,
+    happyTime: noop,
+    commercialBreak: async callback => {
+      if (typeof callback === 'function') callback();
+    },
+    rewardedBreak: async () => false,
+    getURLParam: name => new URLSearchParams(location.search).get(name)
+  };
+})();const canvas=document.getElementById('game');createUnityInstance(canvas,{"dataUrl":"Build/data.unityweb","frameworkUrl":"Build/framework.js.unityweb","codeUrl":"Build/wasm.unityweb","streamingAssetsUrl":"StreamingAssets","companyName":"1games.io","productName":"Escape Road","productVersion":"2.0"},progress => apolloPort.progress(progress * 100)).then(game=>{window.gameInstance=game;apolloPort.ready();}).catch(error => apolloPort.fail(error));</script></body></html>
