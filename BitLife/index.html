@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en" data-game="bitlife-modern">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; frame-src 'none'; object-src 'none'; form-action 'none'">
+<script src="payload-loader.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BitLife</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#ddd;font:13px/1.4 ui-monospace,monospace}
+  #wrap{display:flex;flex-direction:column;height:100%}
+
+  #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+  canvas{display:block;width:16px;height:9px;background:#000;outline:0}
+  #stage{position:relative}
+  .ar-view{position:absolute;border:0;z-index:4;display:none}
+  .ar-alert{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:5}
+  .ar-alert>div{background:#fafafa;color:#222;font:15px/1.45 system-ui,sans-serif;max-width:min(80%,520px);padding:20px 22px 12px;
+               border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:pre-wrap}
+  .ar-alert .ar-btns{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .ar-alert button{font:600 14px system-ui,sans-serif;color:#00796b;background:none;border:0;padding:8px 12px;cursor:pointer;text-transform:uppercase}
+  .ar-alert button:hover{background:rgba(0,121,107,.1)}
+  #port-error{position:absolute;inset:auto 1rem 1rem;margin:0;padding:.75rem;background:#291e26;color:white;text-align:center}
+
+  #modmenu{position:fixed;top:10px;right:10px;z-index:8;width:330px;background:#1b1b1b;border:1px solid #3a3a3a;
+           border-radius:8px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.6);font:12px/1.45 ui-monospace,monospace;
+           max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box}
+  #modmenu[hidden]{display:none}
+  #modmenu h3{margin:2px 0 6px;font-size:13px;color:#8fd6c8;font-weight:600}
+  #modmenu h3 small{color:#777;font-weight:400}
+  #modmenu p.hint{margin:2px 0 8px;color:#999}
+  #modmenu p.zero{margin:0 0 6px;color:#ffd479}
+  #modmenu label{display:block;margin:4px 0}
+  #modmenu input[type=text]{width:100%;box-sizing:border-box;background:#0e0e0e;color:#eee;border:1px solid #3a3a3a;
+                            border-radius:4px;padding:4px 6px;font:12px ui-monospace,monospace}
+  #modmenu .row{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+  #modmenu button{flex:1;background:#263238;color:#cfe8e3;border:1px solid #37514a;border-radius:4px;padding:5px 6px;
+                  font:600 12px system-ui,sans-serif;cursor:pointer}
+  #modmenu button:hover{background:#2f3f47}
+  #modmenu p.hits{margin:4px 0 0;color:#ffd479;min-height:1.4em}
+
+  #mm-list{margin-top:4px;border-top:1px solid #2a2a2a;max-height:min(46vh,340px);overflow:auto}
+  #mm-grouplist{max-height:min(40vh,300px);overflow:auto;margin:4px 0}
+  #modmenu .grow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0}
+  #modmenu .grow input{width:120px}
+  #mm-groupbtn{color:#ffd37a}
+  #mm-adv{margin-top:8px}
+  #mm-adv>summary{cursor:pointer;color:#9aa;list-style:revert;padding:2px 0}
+  #mm-adv>summary:hover{color:#cfe8e3}
+  #modmenu .vrow{border-bottom:1px solid #262626;padding:5px 0 6px}
+  #modmenu .vhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  #modmenu .vname{color:#cfe8e3}
+  #modmenu .vval{color:#ffd479;font-variant-numeric:tabular-nums}
+  #modmenu .vval.dim{color:#666}
+  #modmenu .vval.warn{color:#ffb454}
+  #modmenu .vctl{display:flex;gap:4px;margin-top:3px}
+  #modmenu .vctl input[type=text]{flex:1;width:auto;padding:3px 6px}
+  #modmenu .vctl button{flex:0 0 auto;padding:3px 9px}
+  #modmenu button.link{flex:0 0 auto;background:none;border:0;color:#8fd6c8;text-decoration:underline;padding:0 2px;
+                       font:12px ui-monospace,monospace}
+  #modmenu button.blind{background:#332b18;border-color:#5a4a22;color:#ffd479}
+  #modmenu #mm-newname{margin-top:2px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  </div>
+  <p id="port-error" role="alert" hidden></p>
+  <div id="modmenu" hidden>
+    <h3>Mod menu <small>F9</small></h3>
+    <label>Value <input id="mm-name" type="text" autocomplete="off" spellcheck="false"
+                        placeholder="cat food, xp, tickets…"></label>
+    <p class="hint">To change a currency: find it once, then type an amount (or tap <b>Max</b>) and press Set. Easiest way to find them — tap <b>⚡ Find all at once</b> below.</p>
+    <div class="row" id="mm-grouprow"><button id="mm-groupbtn" class="blind">⚡ Find all at once — no in-game change</button></div>
+    <div id="mm-group" hidden>
+      <p class="hint">Type what you see on screen now for <b>two or more</b> (include a big one like XP), then <b>Find all</b>. No in-game change needed.</p>
+      <div id="mm-grouplist"></div>
+      <label><input id="mg-64" type="checkbox"> 8-byte values</label>
+      <div class="row"><button id="mg-go">Find all</button><button id="mg-cancel">Cancel</button></div>
+    </div>
+    <div id="mm-list"></div>
+    <div class="vrow" id="mm-add">
+      <div class="vhead"><input id="mm-newname" type="text" autocomplete="off" placeholder="another value, by name"></div>
+      <div class="vctl"><button id="mm-addbtn">Add value</button></div>
+    </div>
+    <div class="row"><button id="mm-undo">Undo write</button></div>
+    <p id="mm-hits" class="hits">pick a value, or type its name</p>
+    <div id="mm-bind" hidden>
+      <h3>Find <span id="mb-name"></span> <small>one time</small></h3>
+      <label>1 · amount it shows now (0 is fine - it must change once) <input id="mb-now" type="text" inputmode="numeric" autocomplete="off"></label>
+      <div class="row"><button id="mb-scan">Scan</button></div>
+      <label>2 · amount after it changed in game <input id="mb-then" type="text" inputmode="numeric" autocomplete="off"></label>
+      <div class="row"><button id="mb-filter">Filter</button></div>
+      <label><input id="mb-64" type="checkbox"> 8-byte value</label>
+      <label><input id="mb-wide" type="checkbox"> whole memory (session only; may include engine state)</label>
+      <div class="row"><button id="mb-bind">Bind this value</button><button id="mb-cancel">Cancel</button></div>
+    </div>
+    <details id="mm-adv">
+      <summary>Advanced</summary>
+      <h3>Language</h3>
+      <div class="row">
+        <button id="mm-en">English</button><button id="mm-th">ไทย</button><button id="mm-lang-game">Game setting</button>
+      </div>
+      <p class="hint">A language choice reloads the page and sticks until the game's own picker writes another one.</p>
+      <h3>Audio status</h3>
+      <div id="mm-audio" class="hint">audio: —</div>
+    </details>
+  </div>
+</div>
+<script>
+  var canvas = document.getElementById('canvas');
+  function addLog(message) { console.debug(String(message)); }
+  var cssW = 1, cssH = 1, pxW = 1, pxH = 1;
+  function fitCanvas() {
+
+
+
+
+    var stage = document.getElementById('stage'), aw = stage.clientWidth, ah = stage.clientHeight;
+    var q = /[?&]aspect=(\d+)[:x](\d+)/.exec(location.search);
+    var asp = (q ? q[1] + ':' + q[2] : (window.ARECOMP_ASPECT || '16:9')).split(':');
+    var ax = +asp[0] || 16, ay = +asp[1] || 9;
+    if (aw > 0 && ah > 0) {
+      var s = Math.min(aw / ax, ah / ay);
+      canvas.style.width = Math.max(1, Math.floor(ax * s)) + 'px';
+      canvas.style.height = Math.max(1, Math.floor(ay * s)) + 'px';
+    }
+    var r = window.devicePixelRatio || 1;
+    cssW = canvas.clientWidth; cssH = canvas.clientHeight;
+    pxW = Math.max(1, Math.round(cssW * r)); pxH = Math.max(1, Math.round(cssH * r));
+    try { canvas.width = pxW; canvas.height = pxH; } catch (e) {}
+    try { if (typeof Module !== 'undefined' && Module._arecomp_resize) Module._arecomp_resize(pxW, pxH); } catch (e) {}
+  }
+  fitCanvas();
+  window.arecompFit = fitCanvas;
+  var rzT;
+  window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(fitCanvas, 150); });
+
+
+
+  function sendPointer(action, e, id) {
+    var rect = canvas.getBoundingClientRect();
+    var sx = pxW / (rect.width || 1), sy = pxH / (rect.height || 1);
+    var x = Math.round((e.clientX - rect.left) * sx), y = Math.round((e.clientY - rect.top) * sy);
+    try { if (typeof Module !== 'undefined' && Module._arecomp_input_pointer) Module._arecomp_input_pointer(action, x, y, id | 0); } catch (err) {}
+  }
+  var downId = -1;
+  canvas.addEventListener('pointerdown', function (e) { canvas.focus(); downId = e.pointerId; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} sendPointer(0, e, e.pointerId); e.preventDefault(); });
+  canvas.addEventListener('pointermove', function (e) { if (e.pointerId === downId || e.pressure > 0 || e.buttons) sendPointer(3, e, e.pointerId); });
+  function up(e) { if (e.pointerId === downId) downId = -1; sendPointer(1, e, e.pointerId); }
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('keydown', function (e) { try { if (typeof Module !== 'undefined' && Module._arecomp_input_key) Module._arecomp_input_key(1, e.keyCode); } catch (x) {} });
+  canvas.addEventListener('keyup', function (e) { try { if (typeof Module !== 'undefined' && Module._arecomp_input_key) Module._arecomp_input_key(0, e.keyCode); } catch (x) {} });
+  canvas.style.touchAction = 'none';
+
+
+
+
+  var alerts = {};
+  window.arecompShowAlert = function (id, msg, btns) {
+    arecompHideAlert(id);
+    var ov = document.createElement('div'); ov.className = 'ar-alert';
+    var box = document.createElement('div'); box.textContent = msg || '';
+    var row = document.createElement('div'); row.className = 'ar-btns';
+    [2, 1, 0].forEach(function (k) {
+      if (btns[k] === null || btns[k] === undefined) return;
+      var b = document.createElement('button'); b.textContent = btns[k] || 'OK';
+      b.addEventListener('click', function () {
+        arecompHideAlert(id);
+        try { if (typeof Module !== 'undefined' && Module._arecomp_alert_click) Module._arecomp_alert_click(id, k); } catch (e) {}
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row); ov.appendChild(box);
+    document.getElementById('stage').appendChild(ov); alerts[id] = ov;
+  };
+
+
+
+
+
+  window.arecompView = (operation, handle) => {
+    if (operation === 'url') Module._arecomp_http_event(5, handle, 0, 0, 0, 0, 0, 1);
+  };
+  window.arecompHideAlert = function (id) { var ov = alerts[id]; if (ov) { ov.remove(); delete alerts[id]; } };
+  var crashed = false;
+  function crash(what) {
+    if (crashed) return;
+    crashed = true;
+    console.error(what);
+    window.apolloPort.fail(String(what).split('\n')[0]);
+  }
+  window.addEventListener('error', function (e) { crash((e.error && e.error.stack) || e.message); });
+  window.addEventListener('unhandledrejection', function (e) { crash((e.reason && e.reason.stack) || String(e.reason)); });
+
+
+
+
+  var arecompAudio = (function () {
+    var ctx = null, players = {};
+    function context() {
+      if (ctx) return ctx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
+      return ctx;
+    }
+    function resume() { var c = context(); if (c && c.state === 'suspended' && c.resume) c.resume(); }
+    function player(id) {
+      var p = players[id];
+      if (!p) p = players[id] = { gain: null, next: 0, playing: false, fed: 0, played: 0, sources: [], seq: -1 };
+      return p;
+    }
+    function stopSources(p) {
+      for (var i = 0; i < p.sources.length; i++) {
+        try { p.sources[i].onended = null; p.sources[i].stop(); } catch (e) {}
+      }
+      p.sources = [];
+      p.next = 0;
+    }
+    return {
+      resume: resume,
+      feed: function (id, ptr, frames, ch, rate, bits, isf) {
+        var c = context();
+        if (!c || !frames || !ch || !rate) return 0;
+        var p = player(id);
+        if (!p.gain) { p.gain = c.createGain(); p.gain.gain.value = 1; p.gain.connect(c.destination); }
+        if (c.state === 'suspended' && c.resume) c.resume();
+
+
+        var mem = (typeof wasmMemory !== 'undefined' && wasmMemory) || Module.wasmMemory || null;
+        var heap = mem ? new Uint8Array(mem.buffer) : ((typeof HEAPU8 !== 'undefined' && HEAPU8) || Module.HEAPU8);
+        if (!heap) return 0;
+        var buf;
+        try { buf = c.createBuffer(ch, frames, rate); } catch (e) { return 0; }
+        var out = [], k, i, n = frames * ch;
+        for (k = 0; k < ch; k++) out.push(buf.getChannelData(k));
+        if (isf && (ptr & 3) === 0) {
+          var f = new Float32Array(heap.buffer, ptr, n);
+          for (i = 0; i < n; i++) out[i % ch][(i / ch) | 0] = f[i];
+        } else if (!isf && bits === 16 && (ptr & 1) === 0) {
+          var s = new Int16Array(heap.buffer, ptr, n);
+          for (i = 0; i < n; i++) out[i % ch][(i / ch) | 0] = s[i] / 32768;
+        } else {
+          var bps = isf ? 4 : (bits >> 3);
+          if (bps < 1 || bps > 4) bps = 2;
+          for (i = 0; i < frames; i++) for (k = 0; k < ch; k++) {
+            var o = ptr + (i * ch + k) * bps, q, v;
+            if (isf) v = (heap[o] | (heap[o+1] << 8) | (heap[o+2] << 16) | (heap[o+3] << 24)) / 2147483648;
+            else if (bps === 1) v = (heap[o] - 128) / 128;
+            else if (bps === 2) v = ((heap[o] | (heap[o+1] << 8)) << 16 >> 16) / 32768;
+            else if (bps === 3) { q = heap[o] | (heap[o+1] << 8) | (heap[o+2] << 16); if (q & 0x800000) q -= 0x1000000; v = q / 8388608; }
+            else v = (heap[o] | (heap[o+1] << 8) | (heap[o+2] << 16) | (heap[o+3] << 24)) / 2147483648;
+            out[k][i] = v;
+          }
+        }
+        var src = c.createBufferSource();
+        src.buffer = buf;
+        src.connect(p.gain);
+        var at = Math.max(c.currentTime + 0.02, p.next || 0);
+        try { src.start(at); } catch (e) { return 0; }
+        p.next = at + frames / rate;
+        p.fed += frames;
+        p.sources.push(src);
+        src.onended = function () {
+          p.played += frames;
+          var ix = p.sources.indexOf(src);
+          if (ix >= 0) p.sources.splice(ix, 1);
+        };
+        return frames;
+      },
+      played: function (id) { var p = players[id]; return p ? (p.played | 0) : 0; },
+      debug: function () {
+        var out = { ctx: ctx ? ctx.state : 'none', sampleRate: ctx ? ctx.sampleRate : 0, players: {} };
+        if (Module && Module._arecomp_audio_stat) {
+          var s = Module._arecomp_audio_stat;
+          out.calls = { object: s(0), engine: s(1), play: s(2), queue: s(3), seek: s(4), volume: s(5), config: s(6) };
+          out.framesFed = s(100);
+          out.enqueues = s(101);
+          out.ifaceFailures = s(102);
+        }
+        for (var k in players) {
+          var p = players[k];
+          out.players[k] = { fed: p.fed, played: p.played, playing: p.playing, queued: p.sources.length };
+        }
+        return JSON.stringify(out);
+      },
+      state: function (id, playing, gain, seekMs, seekSeq) {
+        var p = player(id);
+        if (p.gain) p.gain.gain.value = gain;
+        if (seekSeq !== p.seq) {
+          p.seq = seekSeq; stopSources(p); p.fed = 0; p.played = 0;
+        }
+        if (!playing && p.playing) { stopSources(p); p.played = p.fed; }
+        p.playing = !!playing;
+      }
+    };
+  })();
+  window.arecompAudio = arecompAudio;
+  var _audStatAt = 0;
+  function arecompAudioStatus() {
+    var el = document.getElementById('mm-audio');
+    if (!el) return;
+    var now = Date.now(); if (now - _audStatAt < 500) return; _audStatAt = now;
+    try {
+      var d = window.arecompAudio ? JSON.parse(arecompAudio.debug()) : null;
+      if (!d) { el.textContent = 'audio: bridge not ready'; return; }
+      var pl = d.players || {}, fed = 0, played = 0, np = 0, k;
+      for (k in pl) { np++; fed += pl[k].fed || 0; played += pl[k].played || 0; }
+      var cal = d.calls || {};
+      el.textContent = 'audio: ' + d.ctx + ' ' + (d.sampleRate || 0) + 'Hz | eng ' + (cal.engine||0)
+        + ' play ' + (cal.play||0) + ' q ' + (cal.queue||0) + ' enq ' + (d.enqueues||0)
+        + ' | players ' + np + ' fed ' + fed + ' played ' + played + ' | framesFed ' + (d.framesFed||0);
+    } catch (e) { el.textContent = 'audio: err ' + e; }
+  }
+  function arecompAudioStart() {
+    if (arecompAudioStart.timer) return;
+    arecompAudioStart.timer = setInterval(function () {
+      try { if (Module && Module._arecomp_audio_pump) Module._arecomp_audio_pump(); } catch (e) {}
+      try { arecompAudioStatus(); } catch (e) {}
+    }, 40);
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function () { arecompAudio.resume(); }, { passive: true });
+    });
+  }
+  function arecompAudioSelfTest() {
+    if (!/[?&]audiotest=1/.test(location.search)) return;
+    setTimeout(function () {
+      try {
+        arecompAudio.resume();
+        var id = Module._arecomp_audio_selftest ? Module._arecomp_audio_selftest(700) : -1;
+        console.log('audio self-test: player ' + id + ' ' + arecompAudio.debug());
+        setTimeout(function () { console.log('audio self-test after 1.5 s: ' + arecompAudio.debug()); }, 1500);
+      } catch (e) { console.error('audio self-test failed: ' + e); }
+    }, 3000);
+  }
+
+
+
+
+  var modMenu = (function () {
+    var box = null, listEl = null, nameEl = null, newEl = null, msg = null, bindBox = null;
+    var bindName = null, bindNow = null, bindThen = null, bind64 = null, bindWide = null;
+
+
+    var rows = Object.create(null), shown = [], slots = [], timer = 0, filter = '', pending = null;
+    var tag = 0, loaded = false, wantLoad = false, scanned = false, busy = false;
+    var armedWrite = Object.create(null);
+    var CAP = 16;
+    var KEY = 'arecomp_modslots_v1';
+
+    var SEED = ['Cat Food', 'XP', 'Normal Tickets', 'Rare Tickets', 'Platinum Tickets', 'Legend Tickets',
+                'Cat Fruit (one type)', 'Catseyes', 'NP', 'Leadership', 'Catamins', 'Item count (one item)'];
+
+    function api(fn, a, b, c) {
+      try { return (typeof Module !== 'undefined' && Module[fn]) ? Module[fn](a, b, c) : -1; } catch (e) { return -1; }
+    }
+    function memReady() { return typeof Module !== 'undefined' && !!Module._arecomp_cheat_read; }
+    function say(t) { if (msg) msg.textContent = t; }
+    function fmt(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function tagNow() { return memReady() ? (api('_arecomp_cheat_tag') >>> 0) : 0; }
+
+    function amount(s) {
+      var t = String(s == null ? '' : s).toLowerCase().replace(/[,\s_]/g, '');
+      if (!t) return null;
+      if (t === 'max' || t === 'infinite' || t === 'all') return 999999999;
+      var m = /^([0-9]*\.?[0-9]+)([kmb])?$/.exec(t);
+      if (!m) return null;
+      var n = Number(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : m[2] === 'b' ? 1e9 : 1);
+      if (!isFinite(n) || n < 0) return null;
+      return Math.round(n);
+    }
+    function slot(name) {
+      var k = norm(name);
+      for (var i = 0; i < slots.length; i++) if (norm(slots[i].n) === k) return slots[i];
+      return null;
+    }
+    function boundCount() {
+      var n = 0;
+      for (var i = 0; i < slots.length; i++) if (slots[i].a.length) n++;
+      return n;
+    }
+
+    function load() {
+
+
+      if (!memReady()) { wantLoad = true; say('waiting for the game to finish loading\u2026'); return; }
+      tag = tagNow();
+      slots = [];
+      var saved = null, stale = false, dropped = 0;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+      if (saved && saved.slots && saved.slots.length) {
+        if (!tag || (saved.tag >>> 0) !== tag) {
+
+          stale = true;
+          for (var i = 0; i < saved.slots.length; i++) {
+            var s0 = saved.slots[i];
+            if (s0 && s0.n) slots.push({ n: String(s0.n).slice(0, 40), w: s0.w === 8 ? 8 : 4, a: [], tmp: false });
+          }
+        }
+        else for (var i = 0; i < saved.slots.length; i++) {
+          var s = saved.slots[i], a = [], w = s && s.w === 8 ? 8 : 4;
+          if (!s || !s.n || !s.a || !s.a.length) continue;
+          for (var j = 0; j < s.a.length; j++) {
+            var x = Number(s.a[j]);
+
+            if (isFinite(x) && x > 0 && api('_arecomp_cheat_inside', x, w) > 0) a.push(x);
+            else dropped++;
+          }
+          if (a.length) slots.push({ n: String(s.n).slice(0, 40), w: w, a: a, tmp: false });
+        }
+      }
+      for (var k = 0; k < SEED.length; k++) if (!slot(SEED[k])) slots.push({ n: SEED[k], w: 4, a: [], tmp: false });
+
+      if (dropped || stale) save();
+      loaded = true;
+      wantLoad = false;
+      render();
+      if (stale) say('those values came from a different build of the game: find each one again');
+      else if (dropped) say(dropped + ' saved place' + (dropped === 1 ? ' has' : 's have') + ' moved; find that value again');
+      else if (!boundCount() && groupBox) { openGroup(); }
+      else say('pick a value, or type its name');
+    }
+
+
+    function save() {
+      if (!memReady()) return false;
+      if (!tag) tag = tagNow();
+      if (!tag) return false;
+      var out = { tag: tag, slots: [] };
+      for (var i = 0; i < slots.length; i++) {
+        var s = slots[i];
+        if (!s.a.length || s.tmp) continue;
+        out.slots.push({ n: s.n, w: s.w, a: s.a });
+      }
+      var text = JSON.stringify(out);
+      try {
+        localStorage.setItem(KEY, text);
+        return localStorage.getItem(KEY) === text;
+      } catch (e) { return false; }
+    }
+
+    function render() {
+      rows = Object.create(null); shown = []; listEl.textContent = '';
+      var q = norm(filter);
+      for (var i = 0; i < slots.length; i++)
+        if (!q || norm(slots[i].n).indexOf(q) >= 0) shown.push(slots[i]);
+      shown.sort(function (a, b) { return a.a.length === b.a.length ? 0 : (a.a.length ? -1 : 1); });
+      for (var k = 0; k < shown.length; k++) listEl.appendChild(rowFor(shown[k]));
+      refresh();
+    }
+    function rowFor(s) {
+      var row = document.createElement('div');
+      row.className = 'vrow';
+      var head = document.createElement('div');
+      head.className = 'vhead';
+      var nm = document.createElement('span');
+      nm.className = 'vname';
+      nm.textContent = s.n;
+      if (s.a.length) nm.title = s.a.length + ' place' + (s.a.length === 1 ? '' : 's');
+      if (s.tmp) {
+        var badge = document.createElement('small');
+        badge.style.color = '#777';
+        badge.textContent = ' session';
+        nm.appendChild(badge);
+      }
+      var val = document.createElement('span');
+      val.className = 'vval';
+      head.appendChild(nm); head.appendChild(val); row.appendChild(head);
+      var ctl = document.createElement('div');
+      ctl.className = 'vctl';
+      if (s.a.length) {
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.autocomplete = 'off';
+        inp.setAttribute('inputmode', 'numeric');
+        inp.setAttribute('aria-label', 'new amount for ' + s.n);
+        inp.placeholder = 'new amount';
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); write(s, inp); } });
+        var mx = document.createElement('button');
+        mx.textContent = 'Max'; mx.title = 'set to the maximum';
+        mx.setAttribute('aria-label', 'set ' + s.n + ' to the maximum');
+        mx.addEventListener('click', function () { inp.value = 'max'; write(s, inp); });
+        var btn = document.createElement('button');
+        btn.textContent = 'Set';
+        btn.addEventListener('click', function () { write(s, inp); });
+        var del = document.createElement('button');
+        del.className = 'link'; del.textContent = '\u00d7'; del.title = 'forget this value';
+        del.setAttribute('aria-label', 'forget ' + s.n);
+        del.addEventListener('click', function () {
+          s.a = []; s.tmp = false;
+          var ok = save();
+          render();
+          say(s.n + ' forgotten' + (ok ? '' : ' for this session') + ' (the amount in game is unchanged)');
+        });
+        ctl.appendChild(inp); ctl.appendChild(mx); ctl.appendChild(btn); ctl.appendChild(del);
+        rows[s.n] = { s: s, val: val, input: inp };
+      } else {
+        var find = document.createElement('button');
+        find.className = 'blind'; find.textContent = 'Find it';
+        find.setAttribute('aria-label', 'find ' + s.n);
+        find.addEventListener('click', function () { startBind(s); });
+        ctl.appendChild(find);
+        rows[s.n] = { s: s, val: val };
+      }
+      row.appendChild(ctl);
+      return row;
+    }
+    function refresh() {
+      if (wantLoad && memReady()) { wantLoad = false; load(); return; }
+      for (var n in rows) {
+        var r = rows[n], s = r.s, v = null, ok = 0, total = s.a.length;
+        if (!total) { r.val.textContent = 'not found yet'; r.val.className = 'vval dim'; r.val.title = ''; continue; }
+        if (!memReady()) { r.val.textContent = '\u2026'; r.val.className = 'vval dim'; continue; }
+        for (var i = 0; i < total; i++) {
+          var x = api('_arecomp_cheat_read', s.a[i], s.w);
+          if (x < 0) continue;
+          ok++;
+          if (v === null) v = x;
+        }
+        if (!ok) { r.val.textContent = 'address moved'; r.val.className = 'vval dim'; r.val.title = ''; continue; }
+
+        r.val.textContent = fmt(v) + (ok < total ? ' *' : '');
+        r.val.className = ok < total ? 'vval warn' : 'vval';
+        r.val.title = ok < total ? ok + ' of ' + total + ' places readable; the rest moved'
+                                 : total + ' place' + (total === 1 ? '' : 's');
+      }
+    }
+    function write(s, inp) {
+      if (!s.a.length) return;
+      var v = amount(inp.value), cap = s.w === 8 ? 9007199254740991 : 4294967295;
+      if (v === null || v > cap) { say('type an amount: 25000, 1.5m, or max'); try { inp.focus(); } catch (e) {} return; }
+
+
+      var armKey = s.a.length + ':' + v;
+      if (s.a.length > 4 && armedWrite[s.n] !== armKey) {
+        armedWrite[s.n] = armKey;
+        say(s.n + ': write ' + fmt(v) + ' to all ' + s.a.length + ' places? press Set again');
+        return;
+      }
+      delete armedWrite[s.n];
+      var n = 0, bad = 0;
+      for (var i = 0; i < s.a.length; i++) { if (api('_arecomp_cheat_write_at', s.a[i], v, s.w) > 0) n++; else bad++; }
+      if (!n) { say(s.n + ': that address is gone - press \u00d7 and Find it again'); return; }
+      inp.value = '';
+      say(s.n + ' = ' + fmt(v) + (n > 1 ? ' in ' + n + ' places' : '') + (bad ? ' (' + bad + ' moved)' : ''));
+      refresh();
+    }
+
+    function startBind(s) {
+      pending = s;
+      scanned = false;
+      api('_arecomp_cheat_reset');
+      bindBox.hidden = false;
+      bindName.textContent = s.n;
+      bindNow.value = ''; bindThen.value = '';
+      bind64.checked = s.w === 8;
+      bindWide.checked = !!s.tmp;
+      bind64.disabled = false; bindWide.disabled = false;
+      say('find ' + s.n + ': step 1 is the amount it shows in game right now');
+      try { bindNow.focus(); } catch (e) {}
+      try { bindBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+    function stopBind() {
+      pending = null; scanned = false;
+      api('_arecomp_cheat_reset');
+      if (bind64) { bind64.disabled = false; bindWide.disabled = false; }
+      bindBox.hidden = true;
+    }
+    function report(n, next) {
+      if (n === -2) { say('that scope is too big to keep a search for - uncheck whole memory and try again'); return; }
+      if (n < 0) { say('not ready yet (the game is still loading)'); return; }
+      if (!n) { say('no matches: check the amount, or change the value in game and Filter again'); return; }
+      say(fmt(n) + ' place' + (n === 1 ? ' matches' : 's match') + ' - ' + next);
+    }
+
+
+    function runSearch(fn) {
+      busy = true;
+      setTimeout(function () {
+        busy = false;
+        try { fn(); } catch (e) { say('search failed: ' + (e && e.message ? e.message : e)); }
+      }, 30);
+    }
+    function bindScan() {
+      if (!pending || busy) return;
+      var p = pending, v = amount(bindNow.value);
+      if (v === null) { say('type the amount ' + p.n + ' shows right now (0 is fine)'); return; }
+      var w = bind64.checked ? 8 : 4, wide = bindWide.checked, zero = false, auto = false;
+
+
+      if (v === 0 && !wide) { wide = zero = true; bindWide.checked = true; }
+      p.w = w;
+      say(wide ? 'searching the whole memory - a moment\u2026' : 'searching the game\'s data\u2026');
+      runSearch(function () {
+        if (pending !== p) return;
+        var n = api('_arecomp_cheat_scan', v, w, wide ? 1 : 0);
+
+
+        if (n === 0 && !wide) {
+          wide = auto = true;
+          bindWide.checked = true;
+          n = api('_arecomp_cheat_scan', v, w, 1);
+        }
+        scanned = n >= 0;
+        if (scanned) { bind64.disabled = true; bindWide.disabled = true; }
+        report(n, (zero ? '0 is in every empty slot, so this searched the whole memory - ' :
+                    auto ? "nothing in the game's own data, so this looked through the whole memory - " : '') +
+                   'now change ' + p.n + ' in the game, then type its new amount and Filter');
+      });
+    }
+    function bindFilter() {
+      if (!pending || busy) return;
+      var p = pending;
+      if (!scanned) { say('scan first: type the amount ' + p.n + ' shows now'); return; }
+      var v = amount(bindThen.value);
+      if (v === null) { say('type the amount after it changed in game'); return; }
+      var wide = bindWide.checked;
+      say('filtering\u2026');
+      runSearch(function () {
+        if (pending !== p) return;
+        var n = api('_arecomp_cheat_filter', v);
+
+
+        if (n === 0 && !wide) {
+          say('nothing in the game\'s own data matched: check the amount first. If it is right, tick whole memory, ' +
+              'Scan the amount it shows now, then change it once more and Filter');
+          return;
+        }
+        report(n, n > CAP ? 'change ' + p.n + ' in game and Filter again (at most ' + CAP + ' can be bound)'
+                          : 'press Bind when that is one place - or change it again and Filter');
+      });
+    }
+    function bindNowFn() {
+      if (!pending) return;
+      if (!scanned) { say('scan first: type the amount ' + pending.n + ' shows now'); return; }
+      var n = api('_arecomp_cheat_count') | 0;
+      if (n < 1) { say('no matches left - change the value in game and Filter again'); return; }
+      if (n > CAP) {
+        say(fmt(n) + ' places still match - change ' + pending.n + ' in game and Filter again (at most ' + CAP + ' can be bound)');
+        return;
+      }
+      var a = [], stable = 0, name = pending.n, w = pending.w;
+      for (var i = 0; i < n; i++) {
+        var x = api('_arecomp_cheat_at', i) >>> 0;
+        if (!x) continue;
+        a.push(x);
+        if (api('_arecomp_cheat_inside', x, w) > 0) stable++;
+      }
+      if (!a.length) { say('nothing left to bind; scan again'); return; }
+      pending.a = a;
+      pending.tmp = stable < a.length;
+      var tmp = pending.tmp, count = a.length, why = 'a heap address';
+      if (!tmp && !save()) { pending.tmp = tmp = true; why = 'it could not be saved'; }
+      stopBind();
+      render();
+      say(name + ' bound' + (count > 1 ? ' (' + count + ' places)' : '') +
+          (tmp ? ' for this session only (' + why + ')' : '') + ' - type an amount and press Set');
+    }
+
+
+
+
+
+    var groupBox = null, groupList = null, group64 = null, groupRows = [];
+    var GWIN = 4096, GWIN2 = 65536, GSCAN_CAP = 300000;
+    function groupSeedNames() {
+
+      var names = [], seen = Object.create(null), i;
+      for (i = 0; i < SEED.length; i++) { names.push(SEED[i]); seen[norm(SEED[i])] = 1; }
+      for (i = 0; i < slots.length; i++) if (!seen[norm(slots[i].n)] && !slots[i].a.length) { names.push(slots[i].n); seen[norm(slots[i].n)] = 1; }
+      return names;
+    }
+    function openGroup() {
+      if (!memReady()) { say('waiting for the game to finish loading…'); return; }
+      if (pending) stopBind();
+      groupList.textContent = '';
+      groupRows = [];
+      var names = groupSeedNames();
+      for (var i = 0; i < names.length; i++) {
+        var row = document.createElement('div'); row.className = 'grow';
+        var nm = document.createElement('span'); nm.className = 'vname'; nm.textContent = names[i];
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.autocomplete = 'off'; inp.setAttribute('inputmode', 'numeric');
+        inp.setAttribute('aria-label', 'amount ' + names[i] + ' shows now'); inp.placeholder = 'amount now';
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); groupGo(); } });
+        row.appendChild(nm); row.appendChild(inp); groupList.appendChild(row);
+        groupRows.push({ n: names[i], input: inp });
+      }
+      groupBox.hidden = false;
+      say('type the amounts you can see now for any two or more, then Find all');
+      try { groupBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      try { groupRows[0].input.focus(); } catch (e) {}
+    }
+    function closeGroup() { if (groupBox) groupBox.hidden = true; }
+    function bindFound(name, addr, w) {
+      var s = slot(name);
+      if (!s) { s = { n: name, w: w, a: [], tmp: false }; slots.unshift(s); }
+      s.w = w; s.a = [addr >>> 0];
+      s.tmp = !(api('_arecomp_cheat_inside', addr, w) > 0);
+    }
+    function groupGo() {
+      if (busy) return;
+      var w = group64 && group64.checked ? 8 : 4, pairs = [], i;
+      for (i = 0; i < groupRows.length; i++) {
+        var v = amount(groupRows[i].input.value);
+        if (v !== null) pairs.push({ n: groupRows[i].n, v: v });
+      }
+      if (pairs.length < 2) { say('type the amount for at least two of them (the numbers you see on screen)'); return; }
+      say('searching…');
+      runSearch(function () {
+
+        var found = [], notfound = [], j;
+        for (j = 0; j < pairs.length; j++) {
+          var p = pairs[j], n = api('_arecomp_cheat_scan', p.v, w, 0);
+          var wide = 0;
+          if (n === 0) { n = api('_arecomp_cheat_scan', p.v, w, 1); wide = 1; }
+          if (n > 0) found.push({ n: p.n, v: p.v, count: n, wide: wide });
+          else notfound.push(p.n);
+        }
+        if (found.length < 2) {
+          say('could not find ' + (found.length ? 'enough of' : 'any of') + ' those amounts' +
+              (notfound.length ? ' (' + notfound.slice(0, 4).join(', ') + ' not found - check them)' : '') +
+              '. Check the numbers, or use Find it on one value.');
+          api('_arecomp_cheat_reset'); return;
+        }
+        found.sort(function (a, b) { return a.count - b.count; });
+        var anchor = found[0], rest = found.slice(1);
+        if (anchor.count > GSCAN_CAP) {
+          say(anchor.n + ' alone matches too many places - also type a larger amount (XP usually works) so the search can lock on');
+          api('_arecomp_cheat_reset'); return;
+        }
+        function attempt(win) {
+          api('_arecomp_cheat_scan', anchor.v, w, anchor.wide ? 1 : 0);
+          for (var k = 0; k < rest.length; k++) api('_arecomp_cheat_filter_near', rest[k].v, win);
+          return api('_arecomp_cheat_count') | 0;
+        }
+
+
+        var CWINS = [128, 256, 512, 1024, 2048, 4096, 16384, 65536];
+        var cnt = 0, win = 0;
+        for (var ci = 0; ci < CWINS.length; ci++) { cnt = attempt(CWINS[ci]); if (cnt >= 1) { win = CWINS[ci]; break; } }
+        if (cnt === 0) {
+          say('those amounts were not found close together - they may be far apart in memory. Use Find it on one value instead.');
+          api('_arecomp_cheat_reset'); return;
+        }
+        if (cnt > 1) {
+          say(fmt(cnt) + ' possible matches - type one more amount (another currency you can see) to narrow it, then Find all');
+          api('_arecomp_cheat_reset'); return;
+        }
+        var anchorAddr = api('_arecomp_cheat_at', 0) >>> 0;
+        if (!anchorAddr) { say('lost the match - try again'); api('_arecomp_cheat_reset'); return; }
+
+
+        var WINS = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096];
+        function resolve(val) {
+          for (var wi = 0; wi < WINS.length; wi++) {
+            var c = api('_arecomp_cheat_count_near', anchorAddr, val, w, WINS[wi]) | 0;
+            if (c >= 1) return c === 1 ? (api('_arecomp_cheat_find_near', anchorAddr, val, w, WINS[wi]) >>> 0) : 0;
+          }
+          return 0;
+        }
+        var done = [], miss = [];
+        bindFound(anchor.n, anchorAddr, w); done.push(anchor.n);
+        for (var m = 0; m < rest.length; m++) {
+          var addr = resolve(rest[m].v);
+          if (addr) { bindFound(rest[m].n, addr, w); done.push(rest[m].n); } else miss.push(rest[m].n);
+        }
+        api('_arecomp_cheat_reset');
+        var okSave = save();
+        closeGroup(); render();
+        say('found ' + done.length + ': ' + done.join(', ') +
+            (miss.length ? ' - could not pinpoint ' + miss.join(', ') + ' (use Find it on those)' : '') +
+            (okSave ? '' : ' - for this session only') + '. Type an amount next to one and press Set.');
+      });
+    }
+
+    function pick() {
+      if (!shown.length) { say('no value called "' + filter + '" - add it below'); return; }
+      var s = shown[0];
+      if (s.a.length && rows[s.n] && rows[s.n].input) {
+        say(s.n + ': type the amount you want, then Set');
+        try { rows[s.n].input.focus(); } catch (e) {}
+        return;
+      }
+      startBind(s);
+    }
+    function addValue() {
+      var n = newEl.value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 40);
+      if (!n) { say('type a name first, e.g. Purple Catfruit'); try { newEl.focus(); } catch (e) {} return; }
+      var s = slot(n);
+      if (!s) { s = { n: n, w: 4, a: [], tmp: false }; slots.unshift(s); }
+      newEl.value = '';
+      filter = ''; nameEl.value = '';
+      render();
+      startBind(s);
+    }
+    function undo() {
+      var n = api('_arecomp_cheat_undo');
+      say(n > 0 ? 'restored ' + n + ' previous value' + (n === 1 ? '' : 's') : 'nothing to undo');
+      refresh();
+    }
+
+    function setLang(v) {
+      try { if (v) localStorage.setItem('arecomp_language', String(v)); else localStorage.removeItem('arecomp_language'); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.toString()); return; }
+        location.reload();
+      } catch (e) { try { location.reload(); } catch (x) {} }
+    }
+    function build() {
+      box = document.getElementById('modmenu');
+      listEl = document.getElementById('mm-list');
+      nameEl = document.getElementById('mm-name');
+      newEl = document.getElementById('mm-newname');
+      msg = document.getElementById('mm-hits');
+      bindBox = document.getElementById('mm-bind');
+      bindName = document.getElementById('mb-name');
+      bindNow = document.getElementById('mb-now');
+      bindThen = document.getElementById('mb-then');
+      bind64 = document.getElementById('mb-64');
+      bindWide = document.getElementById('mb-wide');
+      groupBox = document.getElementById('mm-group');
+      groupList = document.getElementById('mm-grouplist');
+      group64 = document.getElementById('mg-64');
+      nameEl.addEventListener('input', function () {
+        filter = nameEl.value;
+        render();
+        if (!filter) say('pick a value, or type its name');
+        else if (!shown.length) say('no value called "' + filter + '" - add it below');
+        else say(shown.length + ' match' + (shown.length === 1 ? '' : 'es') + ' - Enter picks the first');
+      });
+      nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(); } });
+      newEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addValue(); } });
+      document.getElementById('mm-addbtn').onclick = addValue;
+      document.getElementById('mm-undo').onclick = undo;
+      document.getElementById('mb-scan').onclick = bindScan;
+      document.getElementById('mb-filter').onclick = bindFilter;
+      document.getElementById('mb-bind').onclick = bindNowFn;
+      document.getElementById('mb-cancel').onclick = function () { stopBind(); say('find cancelled'); };
+      document.getElementById('mm-groupbtn').onclick = function () { if (groupBox.hidden) openGroup(); else { closeGroup(); say('pick a value, or type its name'); } };
+      document.getElementById('mg-go').onclick = groupGo;
+      document.getElementById('mg-cancel').onclick = function () { closeGroup(); say('pick a value, or type its name'); };
+      document.getElementById('mm-en').onclick = function () { setLang(3); };
+      document.getElementById('mm-th').onclick = function () { setLang(9); };
+      document.getElementById('mm-lang-game').onclick = function () { setLang(0); };
+    }
+    function toggle() {
+      if (!box) build();
+      box.hidden = !box.hidden;
+      if (box.hidden) {
+        if (timer) clearInterval(timer); timer = 0;
+
+
+        if (pending) { stopBind(); say('pick a value, or type its name'); }
+        if (groupBox && !groupBox.hidden) closeGroup();
+
+        try { if (document.activeElement && box.contains(document.activeElement)) document.activeElement.blur(); } catch (e) {}
+        return;
+      }
+      if (!loaded) load(); else render();
+      if (!timer) timer = setInterval(refresh, 500);
+      try { nameEl.focus(); } catch (e) {}
+    }
+    return {
+      toggle: toggle,
+
+      state: function () {
+        return JSON.stringify({ tag: tag, filter: filter, pending: pending ? pending.n : null,
+                                scanned: scanned, slots: slots });
+      }
+    };
+  })();
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'F9' || e.keyCode === 120) { e.preventDefault(); e.stopPropagation(); modMenu.toggle(); }
+  }, true);
+  var Module = {
+    canvas,
+    print: message => console.debug(message),
+    printErr: message => console.warn(message),
+    onAbort: crash,
+    onRuntimeInitialized() {
+      fitCanvas();
+      arecompAudioStart();
+      window.__APOLLO_FS__ = FS;
+      const ready = () => {
+        if (crashed) return;
+        if (Module._arecomp_frame_count() > 1) {
+          window.apolloPort.ready();
+          canvas.focus();
+          return;
+        }
+        requestAnimationFrame(ready);
+      };
+      requestAnimationFrame(ready);
+    }
+  };
+
+  window.arecompHttp = (handle, method, url, headers, body, bodyLength, streaming) => {
+    for (const pointer of [method, url, headers, body]) if (pointer) Module._free(pointer);
+    Module._arecomp_http_event(streaming ? 3 : 0, handle, 0, 0, 0, 0, 0, 1);
+  };
+</script>
+<script>
+  if (crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') {
+    const runtime = document.createElement('script');
+    runtime.src = 'index.js';
+    runtime.onerror = () => crash('Could not load BitLife.');
+    document.head.append(runtime);
+  } else {
+    crash('Open BitLife from an isolated game tab.');
+  }
+</script>
+</body>
+</html>
