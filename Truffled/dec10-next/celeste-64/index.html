@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; object-src 'none'; form-action 'none'">
+<html lang="en" data-game="celeste-64">
+<head><script src="../../apollo-webport.js"></script><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; object-src 'none'; form-action 'none'">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Celeste 64</title>
@@ -19,11 +19,8 @@
 
         canvas {
             display: block;
-            width: 100vw;
-            height: 100vh;
-            object-fit: contain;
-                        image-rendering: pixelated;
-            image-rendering: crisp-edges;
+            width: min(100vw, 177.77778vh);
+            height: min(100vh, 56.25vw);
 
             outline: none;
             touch-action: none;

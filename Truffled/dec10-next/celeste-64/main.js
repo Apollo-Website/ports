@@ -22,12 +22,14 @@ const { setModuleImports } = await dotnet
 
 setModuleImports("main.js", {
     setMainLoop(callback) {
-        let lastFrame = 0;
+        const frameInterval = 1000 / 30;
+        let nextFrame = 0;
         dotnet.instance.Module.setMainLoop(() => {
             const now = performance.now();
-            if (now - lastFrame < 1000 / 30) return;
-            lastFrame = now;
+            if (now + 0.75 < nextFrame) return;
+            nextFrame = Math.max(nextFrame + frameInterval, now + frameInterval / 2);
             callback();
+            apolloPort.ready();
         });
     }
 });
@@ -35,4 +37,4 @@ setModuleImports("main.js", {
 const canvas = document.querySelector("#canvas");
 dotnet.instance.Module.canvas = canvas;
 canvas.focus();
-dotnet.run().catch((error) => console.error(error));
+dotnet.run().catch(error => apolloPort.fail(error));
